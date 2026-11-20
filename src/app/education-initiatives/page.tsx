@@ -20,30 +20,29 @@ export default function EducationPage() {
             A school, a foundation, <em>one aim.</em>
           </h1>
           <p className="lede">
-            I lead the campus at Nachiketa Schooling System and chair Shree Sailaxmi Foundation. My aim is a burdenless
-            education, and a system that builds skills.
+            My aim is a burdenless education, and a system that builds skills. This is where I work on it.
           </p>
         </div>
       </section>
 
       <section className="section" aria-labelledby="inst-h">
         <div className="wrap">
-          <div className="edu-list" style={{ maxWidth: "48rem" }}>
           <h2 id="inst-h" className="sr-only">
             Institutions
           </h2>
           {initiatives.map((i) => (
-            <article key={i.id} id={i.id} className="inst">
-              <span className="role">{i.role}</span>
-              <h3 className="h3">{i.name}</h3>
-              {i.summary ? <p>{i.summary}</p> : null}
-              <a className="ext" href={i.url} target="_blank" rel="noopener noreferrer">
-                {i.host} <ExtIcon />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+            <article key={i.id} id={i.id} className="row">
+              <span className="tag">{i.role}</span>
+              <div className="row-main">
+                <h3 className="name">{i.name}</h3>
+                {i.summary ? <p>{i.summary}</p> : null}
+                <a className="ext" href={i.url} target="_blank" rel="noopener noreferrer">
+                  {i.host} <ExtIcon />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
             </article>
           ))}
-          </div>
         </div>
       </section>
     </main>

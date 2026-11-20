@@ -4,6 +4,7 @@ import { ArticlePreview } from "@/components/ArticlePreview";
 import { ExtIcon } from "@/components/ExtIcon";
 import { HeroComposition } from "@/components/HeroComposition";
 import { IdentityIndex } from "@/components/IdentityIndex";
+import { Marquee } from "@/components/Marquee";
 import { NowBefore } from "@/components/NowBefore";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { Statement } from "@/components/Statement";
@@ -30,6 +31,7 @@ export default function Home() {
   return (
     <main id="main">
       <HeroComposition />
+      <Marquee items={identities.map((i) => i.title)} />
 
       <section className="section" data-tone="tint" aria-labelledby="roles-title">
         <div className="wrap">

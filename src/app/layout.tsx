@@ -9,7 +9,7 @@ import "./styles.css";
 
 const display = Poppins({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "700"],
   variable: "--f-display",
   display: "swap",
 });

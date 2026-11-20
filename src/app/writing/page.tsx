@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMeta({
 export default function WritingPage() {
   return (
     <main id="main">
-      <section className="ph">
+      <section className="ph" data-tone="tint">
         <div className="wrap">
           <p className="eyebrow">Writing</p>
           <h1>
@@ -25,24 +25,25 @@ export default function WritingPage() {
         </div>
       </section>
 
-      {articles.length > 0 ? (
-        <section className="section" style={{ paddingTop: 0 }} aria-labelledby="pieces-h">
-          <div className="wrap">
-            <h2 id="pieces-h" className="sr-only">
-              Pieces
-            </h2>
-            <ArticlePreview items={articles} />
-          </div>
-        </section>
-      ) : (
-        <section className="section" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <Link href="/contact" className="text-link">
-              Write to me in the meantime <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </section>
-      )}
+      <section className="section" aria-labelledby="pieces-h">
+        <div className="wrap">
+          {articles.length > 0 ? (
+            <>
+              <h2 id="pieces-h" className="sr-only">
+                Pieces
+              </h2>
+              <ArticlePreview items={articles} />
+            </>
+          ) : (
+            <div className="cta-band">
+              <p className="lede">Until then, I&rsquo;m happy to hear from editors, readers and collaborators.</p>
+              <Link href="/contact" className="btn">
+                Write to me
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
     </main>
   );
 }

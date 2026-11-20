@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { Portrait } from "@/components/Portrait";
 import { pageMeta } from "@/content/meta";
 import { site } from "@/content/site";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = pageMeta({
 export default function ContactPage() {
   return (
     <main id="main">
-      <section className="ph">
+      <section className="ph" data-tone="tint">
         <div className="wrap">
           <p className="eyebrow">Contact</p>
           <h1>
@@ -23,7 +24,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="form-h">
+      <section className="section" aria-labelledby="form-h">
         <div className="wrap g12 contact">
           <div className="a">
             <h2 id="form-h" className="sr-only">
@@ -32,6 +33,7 @@ export default function ContactPage() {
             <ContactForm to={site.email} />
           </div>
           <aside className="b" aria-label="Direct contact">
+            <Portrait />
             <div>
               <p className="eyebrow">Email</p>
               <a className="mail link" href={`mailto:${site.email}`}>

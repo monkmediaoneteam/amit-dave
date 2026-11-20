@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { pageMeta } from "@/content/meta";
 import { projects } from "@/content/projects";
@@ -7,8 +8,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Journalism & Media",
-  description:
-    "My years in Gujarati television news: bulletin production at ETV Gujarati and senior production at TV9.",
+  description: "My years in Gujarati television news: bulletin production at ETV Gujarati and senior production at TV9.",
   path: "/journalism-media",
 });
 
@@ -33,10 +33,10 @@ export default function JournalismMediaPage() {
           <h2 id="record-h" className="sr-only">
             Where I worked
           </h2>
-          <ul className="rolelist">
+          <ul className="bigroles">
             {newsroom.map((r) => (
               <li key={r.id}>
-                <h3 className="h3">{r.title}</h3>
+                <h3 className="role-t">{r.title}</h3>
                 <span className="org">{r.organisation}</span>
                 <span className="state">Past</span>
               </li>
@@ -53,14 +53,15 @@ export default function JournalismMediaPage() {
           {productions.length > 0 ? (
             <ProjectIndex projects={productions} />
           ) : (
-            <p className="lede muted">
-              I&rsquo;ve produced daily news bulletins and programmes. A fuller list will be added here. Editors and
-              programme-makers can write to me at{" "}
-              <a className="link" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>
-              .
-            </p>
+            <div className="cta-band">
+              <p className="lede">
+                I&rsquo;ve produced daily news bulletins and programmes. A fuller list will be added here. Editors and
+                programme-makers can write to me directly.
+              </p>
+              <Link href={`mailto:${site.email}`} className="btn">
+                Write to me
+              </Link>
+            </div>
           )}
         </div>
       </section>

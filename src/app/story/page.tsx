@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Portrait } from "@/components/Portrait";
 import { pageMeta } from "@/content/meta";
-import { portrait } from "@/content/site";
 import { story } from "@/content/story";
 
 export const metadata: Metadata = pageMeta({
@@ -14,39 +13,33 @@ export const metadata: Metadata = pageMeta({
 export default function StoryPage() {
   return (
     <main id="main">
-      <section className="ph">
-        <div className="wrap">
-          <p className="eyebrow">My story</p>
-          <h1>
-            A newsroom, a school, <em>a foundation.</em>
-          </h1>
-          <p className="lede">Three jobs that look unrelated. Here is how they fit together.</p>
+      <section className="ph" data-tone="tint">
+        <div className="wrap g12">
+          <div className="ph-copy">
+            <p className="eyebrow">My story</p>
+            <h1>
+              A newsroom, a school, <em>a foundation.</em>
+            </h1>
+            <p className="lede">Three jobs that look unrelated. Here is how they fit together.</p>
+          </div>
+          <Portrait />
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap g12 story-page">
-          <aside>
-            <Image
-              src={portrait.src}
-              alt={portrait.alt}
-              width={portrait.width}
-              height={portrait.height}
-              sizes="(min-width: 900px) 30vw, 90vw"
-            />
-          </aside>
-          <article>
-            {story.map((block) => (
-              <section key={block.title} aria-labelledby={`s-${block.title}`}>
-                <h2 id={`s-${block.title}`} className="h3">
-                  {block.title}
-                </h2>
+      <section className="section">
+        <div className="wrap">
+          {story.map((block, i) => (
+            <section key={block.title} className={`row${i === 3 ? " row--big" : ""}`} aria-labelledby={`s-${i}`}>
+              <h2 id={`s-${i}`} className="h3">
+                {block.title}
+              </h2>
+              <div>
                 {block.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
-              </section>
-            ))}
-          </article>
+              </div>
+            </section>
+          ))}
         </div>
       </section>
     </main>

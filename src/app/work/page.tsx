@@ -6,15 +6,14 @@ import { roles } from "@/content/roles";
 
 export const metadata: Metadata = pageMeta({
   title: "Work",
-  description:
-    "The roles I hold and have held across Gujarati television, a school campus and a foundation.",
+  description: "The roles I hold and have held across Gujarati television, a school campus and a foundation.",
   path: "/work",
 });
 
 export default function WorkPage() {
   return (
     <main id="main">
-      <section className="ph">
+      <section className="ph" data-tone="tint">
         <div className="wrap">
           <p className="eyebrow">Work</p>
           <h1>
@@ -23,15 +22,15 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="roles-h">
+      <section className="section" aria-labelledby="roles-h">
         <div className="wrap">
           <h2 id="roles-h" className="sr-only">
             Roles
           </h2>
-          <ul className="rolelist">
+          <ul className="bigroles">
             {roles.map((r) => (
               <li key={r.id}>
-                <h3 className="h3">{r.title}</h3>
+                <h3 className="role-t">{r.title}</h3>
                 <span className="org">
                   {r.url ? (
                     <a href={r.url} target="_blank" rel="noopener noreferrer" className="link">
@@ -63,7 +62,7 @@ export default function WorkPage() {
           {projects.length > 0 ? (
             <ProjectIndex projects={projects} />
           ) : (
-            <p className="lede muted">Projects will be listed here as they are added. Books, shows and more are on the way.</p>
+            <p className="lede">Projects will be listed here as they are added. Books, shows and more are on the way.</p>
           )}
         </div>
       </section>
