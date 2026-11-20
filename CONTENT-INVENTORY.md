@@ -66,3 +66,9 @@ Findings worth knowing first:
 3. Approval of the Pending table above.
 4. Verified public contact details and who answers enquiries.
 5. Portrait and on-location photography (see `ASSETS.md`).
+
+## Journey order (needs Amit)
+
+The home and Story pages show the career as three stages: **Newsroom** (ETV Gujarati, TV9), **Public service** (Shree Sailaxmi Foundation, Bharat Scouts & Guides), **Education** (Nachiketa Schooling System). No years are shown. The *order* of "Public service" and "Education" is a guess: the sources do not say which came first. Confirm it, or reorder `src/content/journey.ts`.
+
+Also confirm: the IT Committee Head role (Scouts) is still `pending`, and the hero line "Former TV news producer" is inferred from the two past producer roles.

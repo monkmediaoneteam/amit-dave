@@ -2,7 +2,7 @@ export const site = {
   name: "Amit Dave",
   url: "https://amitdave.net",
   descriptor: "Journalism. Storytelling. Education. Beyond.",
-  intro: "I lead a school campus, chair a foundation and spent years producing television news in Gujarati.",
+  intro: "Building a burdenless, skill-based education.",
   location: "Rajkot, Gujarat",
   /** Taken from the current public amitdave.net. Confirm before launch. */
   email: "amit@amitdave.net",
@@ -18,12 +18,12 @@ export const site = {
   ],
 } as const;
 
-/** Supplied portrait: white backdrop, 1008 x 1560. */
+/** Supplied portrait: transparent cutout, trimmed to the figure. */
 export const portrait = {
   src: "/images/amit-dave-portrait.webp",
-  width: 1008,
-  height: 1560,
-  alt: "Amit Dave in an orange shirt and rectangular glasses, looking at the camera",
+  width: 467,
+  height: 550,
+  alt: "Amit Dave in a grey bandhgala jacket and gold-rimmed glasses",
 } as const;
 
 /** Q16 / Q17. Exact wording and spelling to be approved by Amit. */

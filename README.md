@@ -30,7 +30,7 @@ Types are in `src/content/types.ts`. Adding a project or article needs no compon
 
 ## Components (`src/components`)
 
-EditorialHeader (Motion hide/show), NavLinks (shared-layout underline), MobileNavigation (Vaul), HeroComposition, Portrait (spring drift), IdentityIndex (Base UI Accordion), Statement (scroll-read sentence), NowBefore, ProjectIndex, ArticlePreview, ContactForm (Base UI Form/Field + Sonner), EditorialFooter, ExtIcon, JsonLd, Providers.
+EditorialHeader (Motion hide/show), NavLinks (shared-layout underline), MobileNavigation (Vaul), HeroComposition, Portrait (spring drift), OrgLogo, Journey (scroll-driven career stages), IconTiles (lucide-react icons), Statement (scroll-read sentence), ProjectIndex, ArticlePreview, ContactForm (Base UI Form/Field + Sonner), EditorialFooter, ExtIcon, JsonLd, Providers.
 
 ## Before launch
 

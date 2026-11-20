@@ -16,24 +16,6 @@
 
 export type Status = "verified" | "pending";
 
-export type Role = {
-  id: string;
-  title: string;
-  organisation: string;
-  url?: string;
-  state?: "current" | "past";
-  status: Status;
-};
-
-export type Identity = {
-  id: string;
-  n: string;
-  title: string;
-  line: string;
-  href: string;
-  cta: string;
-};
-
 export type Project = {
   slug: string;
   title: string;
@@ -53,16 +35,3 @@ export type Article = {
   date: string; // ISO
 };
 
-export type StoryBlock = {
-  title: string;
-  body: string[];
-};
-
-export type Initiative = {
-  id: string;
-  name: string;
-  role: string;
-  url: string;
-  host: string;
-  summary?: string;
-};

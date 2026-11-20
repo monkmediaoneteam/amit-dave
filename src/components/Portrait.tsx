@@ -6,9 +6,8 @@ import { useEffect } from "react";
 import { portrait } from "@/content/site";
 
 /**
- * The full figure, as supplied, with nothing behind or over it.
- * One decorative touch: it drifts a few pixels with the pointer on a spring
- * (fine pointers only, off under reduced motion).
+ * The portrait, as supplied, with nothing behind or over it. It drifts a few
+ * pixels with the pointer on a spring (fine pointers only, off under reduced motion).
  */
 export function Portrait() {
   const x = useMotionValue(0);
@@ -23,14 +22,14 @@ export function Portrait() {
   }, [x]);
 
   return (
-    <div className="hero-portrait">
+    <div className="hero-portrait" style={{ aspectRatio: `${portrait.width} / ${portrait.height}` }}>
       <motion.div className="hero-portrait-in" style={{ x: sx }}>
         <Image
           src={portrait.src}
           alt={portrait.alt}
           fill
           priority
-          sizes="(min-width: 900px) 34vw, 90vw"
+          sizes="(min-width: 900px) 42vw, 90vw"
           style={{ objectFit: "contain", objectPosition: "50% 100%" }}
         />
       </motion.div>

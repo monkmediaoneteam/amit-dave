@@ -1,19 +1,16 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { orgs } from "@/content/organisations";
 import { site } from "@/content/site";
+import { OrgLogo } from "./OrgLogo";
 import { Portrait } from "./Portrait";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /**
- * Portrait on the left, full figure, standing on the section below. Text on the right.
- * Entrance is plain CSS (it must not wait for hydration).
- *   name lines   0 / 90ms   LEAD     mask-up 760ms ease-out
- *   portrait     250ms      SUPPORT  clip reveal from the ground up, 900ms
- *   words        380ms      SUPPORT  rise 560ms
- *   intro        450ms      SUPPORT  rise 560ms
- *   links        520ms      SUPPORT  rise 560ms
- * Nothing is laid over the photograph and nothing sits behind it.
+ * Who, what, proof, in one screen: name, the three things he is (current roles
+ * first), one line of purpose, and the logos of the five places behind it.
+ * Entrance is plain CSS so it never waits for hydration.
  */
 export function HeroComposition() {
   return (
@@ -31,23 +28,32 @@ export function HeroComposition() {
               </span>
             </span>
           </h1>
-          <ul className="hero-words" style={d(380)} aria-label={site.descriptor}>
-            <li>Journalism.</li>
-            <li>Storytelling.</li>
-            <li>Education.</li>
-            <li>Beyond.</li>
+          <ul className="hero-role" style={d(300)}>
+            <li>Campus Director</li>
+            <li>Foundation Chairman</li>
+            <li>Former TV news producer</li>
           </ul>
-          <p className="lede" style={d(450)}>
+          <p className="lede" style={d(380)}>
             {site.intro}
           </p>
-          <p className="hero-links" style={d(520)}>
-            <Link href="/story" className="btn">
-              My story
+          <p className="hero-links" style={d(450)}>
+            <Link href="/contact" className="btn">
+              Get in touch
             </Link>
-            <Link href="/contact" className="text-link">
-              Write to me <span aria-hidden="true">→</span>
+            <Link href="#journey" className="text-link">
+              My journey <span aria-hidden="true">↓</span>
             </Link>
           </p>
+          <div className="hero-logos" style={d(520)}>
+            <p className="eyebrow">Where I lead and have worked</p>
+            <ul>
+              {Object.values(orgs).map((o) => (
+                <li key={o.id}>
+                  <OrgLogo org={o} size="sm" />
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <Portrait />
       </div>

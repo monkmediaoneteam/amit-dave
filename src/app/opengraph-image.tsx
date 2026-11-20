@@ -24,7 +24,7 @@ export default async function OpengraphImage() {
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" width={407} height={630} style={{ objectFit: "cover", objectPosition: "50% 0%" }} />
+        <img src={src} alt="" width={630} height={630} style={{ objectFit: "contain", objectPosition: "50% 100%" }} />
       </div>
     ),
     size,

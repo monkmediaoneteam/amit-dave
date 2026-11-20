@@ -11,3 +11,8 @@ One portrait has been supplied (slot 01). No other image slot renders anything u
 | 08 | Logo / monogram | not built | n/a | Q31 is blank. The tab icon is a plain blue dot (`src/app/icon.svg`); it is not a brand mark. | Ask Amit |
 
 Rules (guide §10): real photographs only; no stock "business" imagery, no AI portraits, no beneficiary imagery on education pages. Consistent treatment: natural light, no heavy filters, keep a single crop logic per ratio above. Always supply real `alt` text in the same content object.
+
+## Update: portrait and logos
+
+- **Portrait:** `public/images/amit-dave-portrait.webp`, the grey bandhgala photo supplied later (transparent cutout, trimmed to the figure). `amit-dave-portrait.jpg` is the same on white, for the share image only. The earlier orange-shirt photo is no longer used.
+- **Logos** (`public/logos`): Nachiketa, Shree Sailaxmi, Bharat Scouts & Guides, ETV Gujarati, TV9, all supplied by the client. Cleaned: TV9's black corners were masked, and a stock-site watermark on the ETV image was painted out. Nachiketa's file is only 200x50, so it is shown small; a larger copy would look sharper. TV9 and ETV are third-party marks: confirm Amit is comfortable showing them.

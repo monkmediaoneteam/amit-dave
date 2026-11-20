@@ -1,71 +1,75 @@
 import type { Metadata } from "next";
+import { ExtIcon } from "@/components/ExtIcon";
+import { OrgLogo } from "@/components/OrgLogo";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { pageMeta } from "@/content/meta";
+import { orgs } from "@/content/organisations";
 import { projects } from "@/content/projects";
 import { roles } from "@/content/roles";
 
 export const metadata: Metadata = pageMeta({
   title: "Work",
-  description: "The roles I hold and have held across Gujarati television, a school campus and a foundation.",
+  description: "The positions I hold and have held across a school, a foundation, public service and television news.",
   path: "/work",
 });
 
 export default function WorkPage() {
+  const groups = [
+    { title: "Now", list: roles.filter((r) => r.state === "current") },
+    { title: "Before", list: roles.filter((r) => r.state === "past" || !r.state) },
+  ];
+
   return (
     <main id="main">
       <section className="ph" data-tone="tint">
         <div className="wrap">
           <p className="eyebrow">Work</p>
           <h1>
-            Roles, <em>and what I&rsquo;ve made.</em>
+            Where I lead, <em>and have led.</em>
           </h1>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="roles-h">
-        <div className="wrap">
-          <h2 id="roles-h" className="sr-only">
-            Roles
-          </h2>
-          <ul className="bigroles">
-            {roles.map((r) => (
-              <li key={r.id}>
-                <h3 className="role-t">{r.title}</h3>
-                <span className="org">
-                  {r.url ? (
-                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="link">
-                      {r.organisation}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    r.organisation
-                  )}
-                </span>
-                {r.state && r.status === "verified" ? (
-                  <span className="state" data-state={r.state}>
-                    {r.state === "current" ? "Current" : "Past"}
-                  </span>
-                ) : (
-                  <span />
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {groups.map((g) => (
+        <section key={g.title} className="section" style={{ paddingBlock: "calc(var(--section) * 0.6)" }} aria-labelledby={`g-${g.title}`}>
+          <div className="wrap">
+            <h2 id={`g-${g.title}`} className="h3 sec-sub">
+              {g.title}
+            </h2>
+            <ul className="cards">
+              {g.list.map((r) => {
+                const org = orgs[r.orgId];
+                return (
+                  <li key={r.id}>
+                    <article className="card">
+                      <OrgLogo org={org} size="lg" />
+                      <p className="card-role">{r.title}</p>
+                      <h3 className="card-name">{org.name}</h3>
+                      {"url" in org && org.url ? (
+                        <a className="ext" href={org.url} target="_blank" rel="noopener noreferrer">
+                          Visit website <ExtIcon />
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : null}
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      ))}
 
-      <section className="section" data-tone="tint" aria-labelledby="projects-h">
-        <div className="wrap">
-          <h2 id="projects-h" className="h2" style={{ marginBottom: "clamp(24px, 4vw, 48px)" }}>
-            Projects
-          </h2>
-          {projects.length > 0 ? (
+      {projects.length > 0 ? (
+        <section className="section" data-tone="tint" aria-labelledby="projects-h">
+          <div className="wrap">
+            <h2 id="projects-h" className="h2 sec-title">
+              Projects
+            </h2>
             <ProjectIndex projects={projects} />
-          ) : (
-            <p className="lede">Projects will be listed here as they are added. Books, shows and more are on the way.</p>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      ) : null}
     </main>
   );
 }

@@ -1,18 +1,30 @@
+import {
+  BookOpen,
+  Clapperboard,
+  Compass,
+  GraduationCap,
+  Handshake,
+  Landmark,
+  Layers,
+  Mountain,
+  Newspaper,
+  Target,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticlePreview } from "@/components/ArticlePreview";
 import { ExtIcon } from "@/components/ExtIcon";
 import { HeroComposition } from "@/components/HeroComposition";
-import { IdentityIndex } from "@/components/IdentityIndex";
-import { Marquee } from "@/components/Marquee";
-import { NowBefore } from "@/components/NowBefore";
+import { IconTiles } from "@/components/IconTiles";
+import { Journey } from "@/components/Journey";
+import { OrgLogo } from "@/components/OrgLogo";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { Statement } from "@/components/Statement";
 import { articles } from "@/content/articles";
-import { identities } from "@/content/identities";
 import { initiatives } from "@/content/initiatives";
+import { orgs } from "@/content/organisations";
 import { projects } from "@/content/projects";
-import { motto, site } from "@/content/site";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -20,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Amit Dave",
     locale: "en_IN",
-    title: "Amit Dave: one person, many ways of working",
+    title: "Amit Dave: educator, foundation chairman, TV news producer",
     description: site.description,
     url: site.url,
   },
@@ -31,42 +43,93 @@ export default function Home() {
   return (
     <main id="main">
       <HeroComposition />
-      <Marquee items={identities.map((i) => i.title)} />
 
-      <section className="section" data-tone="tint" aria-labelledby="roles-title">
+      {/* what I lead today */}
+      <section className="section" data-tone="tint" aria-labelledby="lead-title">
         <div className="wrap">
-          <div className="idx-head">
-            <h2 id="roles-title" className="h2">
-              Five ways of working. <em>One person.</em>
-            </h2>
-          </div>
-          <IdentityIndex items={identities} />
+          <h2 id="lead-title" className="h2 sec-title">
+            Leading today
+          </h2>
+          <ul className="cards">
+            {initiatives
+              .filter((i) => i.summary)
+              .map((i) => {
+                const org = orgs[i.orgId];
+                return (
+                  <li key={i.id}>
+                    <article className="card">
+                      <OrgLogo org={org} size="lg" />
+                      <p className="card-role">{i.role}</p>
+                      <h3 className="card-name">{org.name}</h3>
+                      <p className="card-line">{i.summary}</p>
+                      {org.url ? (
+                        <a className="ext" href={org.url} target="_blank" rel="noopener noreferrer">
+                          Visit website <ExtIcon />
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : null}
+                    </article>
+                  </li>
+                );
+              })}
+          </ul>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="story-title">
-        <div className="wrap g12 story-grid">
-          <div className="a">
-            <Statement
-              as="h2"
-              id="story-title"
-              className="statement"
-              text="I began in Gujarati television newsrooms. Today I lead a school campus and chair a foundation."
-            />
-          </div>
-          <div className="b">
-            <NowBefore />
-            <Link href="/story" className="text-link">
-              Read my story <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+      {/* the career, step by step */}
+      <section id="journey" className="section" aria-labelledby="journey-title">
+        <div className="wrap">
+          <h2 id="journey-title" className="h2 sec-title">
+            My journey
+          </h2>
+          <Journey />
+        </div>
+      </section>
+
+      {/* aim + values */}
+      <section className="section" data-tone="tint" aria-labelledby="aim-title">
+        <div className="wrap">
+          <Statement
+            as="h2"
+            id="aim-title"
+            className="statement"
+            text="My aim: education without the burden, and a system that builds skills."
+          />
+          <div className="sec-gap" />
+          <h3 className="h3 sec-sub">What I stand for</h3>
+          <IconTiles
+            label="Values"
+            items={[
+              { icon: Target, title: "Perfection" },
+              { icon: Mountain, title: "Never give up" },
+              { icon: Compass, title: "Whatever happens is for good" },
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* what's next */}
+      <section className="section" aria-labelledby="next-title">
+        <div className="wrap">
+          <h2 id="next-title" className="h2 sec-title">
+            What&rsquo;s next
+          </h2>
+          <IconTiles
+            label="Plans"
+            items={[
+              { icon: BookOpen, title: "Books" },
+              { icon: Clapperboard, title: "Shows" },
+              { icon: Layers, title: "Projects" },
+            ]}
+          />
+          <p className="sec-note">Nothing is announced yet.</p>
         </div>
       </section>
 
       {projects.length > 0 ? (
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="work-title">
           <div className="wrap">
-            <h2 id="work-title" className="h2" style={{ marginBottom: "clamp(32px, 5vw, 64px)" }}>
+            <h2 id="work-title" className="h2 sec-title">
               Selected work
             </h2>
             <ProjectIndex projects={projects} />
@@ -74,58 +137,39 @@ export default function Home() {
         </section>
       ) : null}
 
-      <section className="section" data-tone="tint" aria-labelledby="edu-title">
-        <div className="wrap g12 edu">
-          <div className="edu-lead">
-            <h2 id="edu-title" className="h2">
-              A <em>burdenless</em> education.
-            </h2>
-            <p className="lede muted" style={{ marginTop: 28 }}>
-              That is my aim: an education that does not weigh learners down, and a system that develops skills.
-            </p>
-            <Link href="/education-initiatives" className="text-link" style={{ marginTop: 12 }}>
-              Education & initiatives <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <div className="edu-list">
-            {initiatives.slice(0, 2).map((i) => (
-              <article key={i.id} className="inst">
-                <span className="role">{i.role}</span>
-                <h3 className="h3">{i.name}</h3>
-                {i.summary ? <p>{i.summary}</p> : null}
-                <a className="ext" href={i.url} target="_blank" rel="noopener noreferrer">
-                  {i.host} <ExtIcon />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="motto-title">
-        <div className="wrap">
-          <h2 id="motto-title" className="motto">
-            Whatever happens is <em>for good.</em>
-          </h2>
-          <ul className="motto-values" aria-label="Values">
-            {motto.values.map((v) => (
-              <li key={v}>{v}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {articles.length > 0 ? (
         <section className="section" style={{ paddingTop: 0 }} aria-labelledby="writing-title">
           <div className="wrap">
-            <h2 id="writing-title" className="h2" style={{ marginBottom: "clamp(32px, 5vw, 64px)" }}>
+            <h2 id="writing-title" className="h2 sec-title">
               Writing
             </h2>
             <ArticlePreview items={articles.slice(0, 3)} />
           </div>
         </section>
       ) : null}
+
+      {/* who should write */}
+      <section className="section" data-tone="tint" aria-labelledby="who-title">
+        <div className="wrap">
+          <h2 id="who-title" className="h2 sec-title">
+            Write to me about
+          </h2>
+          <IconTiles
+            label="Topics"
+            items={[
+              { icon: Newspaper, title: "Media & editorial", href: "/contact" },
+              { icon: Landmark, title: "Government & institutions", href: "/contact" },
+              { icon: GraduationCap, title: "Schools, parents & students", href: "/contact" },
+              { icon: Handshake, title: "Brands & collaborations", href: "/contact" },
+            ]}
+          />
+          <p className="sec-note">
+            <Link href="/contact" className="text-link">
+              Open the contact form <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

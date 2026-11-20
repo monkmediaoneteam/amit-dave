@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { ExtIcon } from "@/components/ExtIcon";
+import { OrgLogo } from "@/components/OrgLogo";
 import { initiatives } from "@/content/initiatives";
 import { pageMeta } from "@/content/meta";
+import { orgs } from "@/content/organisations";
 
 export const metadata: Metadata = pageMeta({
   title: "Education & Initiatives",
@@ -17,11 +19,9 @@ export default function EducationPage() {
         <div className="wrap">
           <p className="eyebrow">Education &amp; Initiatives</p>
           <h1>
-            A school, a foundation, <em>one aim.</em>
+            Education <em>without the burden.</em>
           </h1>
-          <p className="lede">
-            My aim is a burdenless education, and a system that builds skills. This is where I work on it.
-          </p>
+          <p className="lede">A school, a foundation and the Scouts. One aim: skills that last.</p>
         </div>
       </section>
 
@@ -30,19 +30,27 @@ export default function EducationPage() {
           <h2 id="inst-h" className="sr-only">
             Institutions
           </h2>
-          {initiatives.map((i) => (
-            <article key={i.id} id={i.id} className="row">
-              <span className="tag">{i.role}</span>
-              <div className="row-main">
-                <h3 className="name">{i.name}</h3>
-                {i.summary ? <p>{i.summary}</p> : null}
-                <a className="ext" href={i.url} target="_blank" rel="noopener noreferrer">
-                  {i.host} <ExtIcon />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </div>
-            </article>
-          ))}
+          <ul className="cards">
+            {initiatives.map((i) => {
+              const org = orgs[i.orgId];
+              return (
+                <li key={i.id} id={i.id}>
+                  <article className="card">
+                    <OrgLogo org={org} size="lg" />
+                    <p className="card-role">{i.role}</p>
+                    <h3 className="card-name">{org.name}</h3>
+                    {i.summary ? <p className="card-line">{i.summary}</p> : null}
+                    {org.url ? (
+                      <a className="ext" href={org.url} target="_blank" rel="noopener noreferrer">
+                        Visit website <ExtIcon />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : null}
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
     </main>

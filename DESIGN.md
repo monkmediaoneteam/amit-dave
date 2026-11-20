@@ -61,3 +61,7 @@ Predetermined entrances (hero, page heads) are plain CSS: they must not wait for
 ## Photography
 
 - The portrait (`public/images/amit-dave-portrait.webp`) is a transparent cutout. It works on white or the tint. A replacement should also be a cutout or have a plain light backdrop. `amit-dave-portrait.jpg` (flattened on white) exists only for the share image.
+
+## Platform pattern (added after the "feels like a designer portfolio" feedback)
+
+The site must read as a professional person's platform, not a portfolio. Sections say what they are in plain words ("Leading today", "My journey", "What I stand for", "Write to me about"), use real logos for places and icons for ideas, and keep sentences to a few words. Prefer a component that shows (logo cards, the scroll-driven journey, icon tiles) over a paragraph that tells. Do not reintroduce abstract category lists ("five ways of working"), marquees or accordion-of-nouns.
