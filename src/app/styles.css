@@ -26,7 +26,7 @@
   --t-h3: clamp(1.375rem, 1.1rem + 1vw, 2rem);
   --t-h2: clamp(2rem, 1rem + 3.6vw, 4.25rem);
   --t-h1: clamp(2.75rem, 1rem + 6vw, 6.5rem);
-  --t-index: clamp(2.25rem, 1rem + 4.4vw, 5rem);
+  --t-index: clamp(2.25rem, 1rem + 4.5vw, 6rem);
   --t-display: clamp(4.75rem, 13.5vw, 12rem);
 
   --gutter: clamp(20px, 4vw, 4.5rem);
@@ -1314,4 +1314,201 @@ button.btn {
 .contact .hero-portrait {
   max-width: 24rem;
   margin-inline: 0;
+}
+
+/* ── home sections, same weight as the inner pages ─────────── */
+
+/* role index: title left, the open role's text right (stacked on mobile) */
+.idx-n {
+  font-size: 1rem;
+}
+.idx-panel-in p {
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--fg);
+}
+.idx-panel-in a {
+  font-size: 1rem;
+}
+@media (min-width: 900px) {
+  .idx-item {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: clamp(24px, 3vw, 56px);
+    align-items: center;
+  }
+  .idx-item > h3 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .idx-item > .idx-panel {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .idx-panel-in {
+    padding: 0;
+  }
+}
+
+/* story: the statement carries the section */
+.story-grid > .a {
+  grid-column: 1 / -1;
+}
+.story-grid > .b {
+  grid-column: 1 / -1;
+  padding-top: 0;
+  gap: clamp(32px, 4vw, 56px);
+}
+.statement {
+  font-size: clamp(2.25rem, 1rem + 5.4vw, 6.5rem);
+  line-height: 1.08;
+  max-width: 15em;
+}
+.nb {
+  gap: clamp(32px, 4vw, 64px);
+}
+@media (min-width: 700px) {
+  .nb {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.nb-label {
+  font-size: 1.125rem;
+  margin-bottom: 18px;
+}
+.nb ul {
+  gap: clamp(20px, 2.4vw, 32px);
+}
+.nb b {
+  font-size: clamp(1.5rem, 1rem + 1.7vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.nb li span {
+  font-size: var(--t-lede);
+}
+
+/* education: institutions at display size */
+.edu {
+  row-gap: clamp(48px, 6vw, 80px);
+}
+.edu-list {
+  gap: clamp(40px, 5vw, 72px);
+}
+.inst {
+  gap: 10px;
+}
+.inst .role {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.inst .h3 {
+  font-size: clamp(1.875rem, 1rem + 2.8vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  transition: color 150ms ease;
+}
+.inst p {
+  font-size: var(--t-lede);
+  line-height: 1.45;
+  color: var(--fg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .inst:hover .h3 {
+    color: var(--blue);
+  }
+}
+
+/* ── mobile: the home sections become tactile cards ───────── */
+
+@media (max-width: 899px) {
+  .statement {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+
+  /* roles: white cards on the tint band */
+  .idx {
+    display: grid;
+    gap: 12px;
+  }
+  .idx-item {
+    background: #fff;
+    border-radius: 20px;
+    padding: 4px 18px;
+    transition: transform 160ms var(--ease-out);
+  }
+  .idx-item:active {
+    transform: scale(0.985);
+  }
+  .idx-trigger {
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    padding-block: 16px;
+  }
+  .idx-t {
+    font-size: clamp(1.5rem, 6.2vw, 2.25rem);
+  }
+  .idx-n {
+    font-size: 0.9375rem;
+  }
+  .idx-panel-in {
+    padding: 0 0 18px 2.25rem;
+  }
+
+  /* now / before: two tinted cards */
+  .nb {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .nb > div {
+    background: var(--tint);
+    border-radius: 20px;
+    padding: 18px 16px;
+  }
+  .nb-label {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+  .nb b {
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+  .nb li span {
+    font-size: 0.9375rem;
+  }
+  .nb ul {
+    gap: 16px;
+  }
+
+  /* institutions: white cards on the tint band */
+  .edu-list {
+    gap: 14px;
+  }
+  .inst {
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px 20px;
+    gap: 8px;
+  }
+  .inst .h3 {
+    font-size: clamp(1.625rem, 6.6vw, 2.25rem);
+  }
+}
+
+/* cards ease up as they scroll into view (scroll-driven CSS, no JS; skipped where unsupported) */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .idx-item,
+    .nb > div,
+    .inst {
+      animation: card-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+  }
 }

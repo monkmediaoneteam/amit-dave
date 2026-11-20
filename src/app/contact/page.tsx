@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
-import { Portrait } from "@/components/Portrait";
 import { pageMeta } from "@/content/meta";
 import { site } from "@/content/site";
 
@@ -33,7 +32,6 @@ export default function ContactPage() {
             <ContactForm to={site.email} />
           </div>
           <aside className="b" aria-label="Direct contact">
-            <Portrait />
             <div>
               <p className="eyebrow">Email</p>
               <a className="mail link" href={`mailto:${site.email}`}>

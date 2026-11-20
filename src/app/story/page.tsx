@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Portrait } from "@/components/Portrait";
 import { pageMeta } from "@/content/meta";
 import { story } from "@/content/story";
 
@@ -22,7 +21,6 @@ export default function StoryPage() {
             </h1>
             <p className="lede">Three jobs that look unrelated. Here is how they fit together.</p>
           </div>
-          <Portrait />
         </div>
       </section>
 
