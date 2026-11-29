@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArticlePreview } from "@/components/ArticlePreview";
-import { articles } from "@/content/articles";
+import { notFound } from "next/navigation";
+import { PageHead } from "@/components/PageHead";
 import { pageMeta } from "@/content/meta";
+import { articles } from "@/content/writing";
 
 export const metadata: Metadata = pageMeta({
   title: "Writing",
@@ -10,38 +10,34 @@ export const metadata: Metadata = pageMeta({
   path: "/writing",
 });
 
+/** Hidden (404, and absent from navigation and sitemap) until at least one piece is published. */
 export default function WritingPage() {
+  if (articles.length === 0) notFound();
+
   return (
     <main id="main">
-      <section className="ph" data-tone="tint">
+      <PageHead eyebrow="Writing" title="Writing" />
+      <section className="section" aria-label="Pieces">
         <div className="wrap">
-          <p className="eyebrow">Writing</p>
-          <h1>
-            Writing, <em>soon.</em>
-          </h1>
-          <p className="lede">
-            I haven&rsquo;t published here yet. I&rsquo;m planning articles, columns and short videos.
-          </p>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="pieces-h">
-        <div className="wrap">
-          {articles.length > 0 ? (
-            <>
-              <h2 id="pieces-h" className="sr-only">
-                Pieces
-              </h2>
-              <ArticlePreview items={articles} />
-            </>
-          ) : (
-            <div className="cta-band">
-              <p className="lede">Until then, I&rsquo;m happy to hear from editors, readers and collaborators.</p>
-              <Link href="/contact" className="btn">
-                Write to me
-              </Link>
-            </div>
-          )}
+          <ul className="rows">
+            {articles.map((a) => (
+              <li key={a.slug}>
+                <span className="rows-when">
+                  {new Date(a.date).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}
+                </span>
+                <span className="rows-what">
+                  {a.videoUrl ? (
+                    <a href={a.videoUrl} target="_blank" rel="noopener noreferrer" className="press-link">
+                      <b>{a.title}</b>
+                    </a>
+                  ) : (
+                    <b>{a.title}</b>
+                  )}
+                  <span>{a.summary}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </main>

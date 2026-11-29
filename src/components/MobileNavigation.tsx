@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Drawer } from "vaul";
-import { site } from "@/content/site";
+import { nav, site } from "@/content/site";
 
 /**
  * Vaul bottom sheet: drag it down (or flick it) to dismiss, Escape closes,
@@ -18,7 +18,7 @@ export function MobileNavigation() {
     setOpen(false);
   }, [pathname]);
 
-  const items = [{ href: "/", label: "Home" }, ...site.nav];
+  const items = [{ href: "/", label: "Home" }, ...nav];
 
   return (
     <Drawer.Root open={open} onOpenChange={setOpen}>
