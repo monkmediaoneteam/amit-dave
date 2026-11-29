@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHead } from "@/components/PageHead";
 import { pageMeta } from "@/content/meta";
-import { articles } from "@/content/writing";
+import { getDoc } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta({
   title: "Writing",
@@ -11,7 +11,8 @@ export const metadata: Metadata = pageMeta({
 });
 
 /** Hidden (404, and absent from navigation and sitemap) until at least one piece is published. */
-export default function WritingPage() {
+export default async function WritingPage() {
+  const { articles } = await getDoc("writing");
   if (articles.length === 0) notFound();
 
   return (

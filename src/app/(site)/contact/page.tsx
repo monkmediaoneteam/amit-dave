@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHead } from "@/components/PageHead";
 import { pageMeta } from "@/content/meta";
-import { site } from "@/content/site";
+import { getDoc } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta({
   title: "Contact",
@@ -12,7 +12,8 @@ export const metadata: Metadata = pageMeta({
 });
 
 /** The one page that addresses the visitor directly. */
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { site, topics } = await getDoc("site");
   return (
     <main id="main">
       <PageHead
@@ -28,7 +29,7 @@ export default function ContactPage() {
               Enquiry form
             </h2>
             <Suspense fallback={null}>
-              <ContactForm to={site.email} />
+              <ContactForm to={site.email} topics={topics.map((t) => ({ key: t.key, label: t.title }))} />
             </Suspense>
           </div>
           <aside aria-label="Direct contact">

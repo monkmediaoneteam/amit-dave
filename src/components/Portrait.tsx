@@ -1,12 +1,15 @@
 import Image from "next/image";
-import { portrait } from "@/content/site";
 
 /**
- * The portrait cutout standing in a flat violet arch. Nothing is placed over it.
+ * The portrait cutout standing in a flat saffron arch. Nothing is placed over it.
  * The supplied file is small (467 x 550), so it is never shown wider than
  * about 500px; replace it after the planned shoot for a sharper, larger hero.
  */
-export function Portrait() {
+export function Portrait({
+  portrait,
+}: {
+  portrait: { src: string; alt: string; width: number; height: number };
+}) {
   return (
     <div className="hero-figure">
       <div className="hero-figure-in" style={{ aspectRatio: `${portrait.width} / ${portrait.height}` }}>

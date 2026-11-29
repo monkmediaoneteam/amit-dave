@@ -1,16 +1,16 @@
 # Asset inventory
 
-Pictures are added by hand. Put the file in `public/images/` and set `src` on the matching slot in `src/content/photos.ts` (for example `src: "/images/campus.jpg"`); update `alt` to describe the actual picture. Until then the slot shows a lilac "Photo to be added" panel.
+Pictures are uploaded in the admin panel (`/admin` → Pictures): choose the file, describe it, set the focus point if the crop cuts something off, and save. (Alternatively put a file in `public/images/` and set `src` in `src/content/photos.ts`.) Until then the slot shows a grey "Photo to be added" panel.
 
 | Slot (`photos.ts` key) | Where | Crop | Brief |
 | --- | --- | --- | --- |
-| `hero` (optional) | Home hero, full-bleed under a dark veil; replaces the cutout portrait | 16:9, 2400 px wide or more | Amit at work, subject on the right so the headline stays clear |
+| `hero` | Home hero: the full-section background, under a dark veil; replaces the cutout portrait | 16:9, 2400 px wide or more | Amit at work, subject on the right so the headline stays clear |
 | `about` | Home, "Meet Amit Dave" | 4:3 | Amit at work |
-| `newsroom` | Home, arena card 01 | 4:5 | Newsroom or studio |
-| `campus` | Home, arena card 02 | 4:5 | Nachiketa campus |
-| `culture` | Home, arena card 03 | 4:5 | Foundation event |
-| `service` | Home, arena card 04 | 4:5 | Scouts & Guides |
-| `values` | Home, "What he stands for" | 5:4 | Amit with students or colleagues |
+| `newsroom` | Home, arena card 01 | 1:1 | Newsroom or studio |
+| `campus` | Home, arena card 02 | 1:1 | Nachiketa campus |
+| `culture` | Home, arena card 03 | 1:1 | Foundation event |
+| `service` | Home, arena card 04 | 1:1 | Scouts & Guides |
+| `values` | Home, "What he stands for" | 3:2 | Amit with students or colleagues |
 
 Other assets:
 

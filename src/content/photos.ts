@@ -1,54 +1,71 @@
 /**
- * Picture slots. To add a picture: put the file in /public/images and set
- * `src` here (for example src: "/images/campus.jpg"). Nothing else changes.
- * While `src` is empty the slot shows a plain lilac panel with its brief, so
+ * Picture slots. To add a picture: upload it in the admin panel (Pictures), or
+ * put the file in /public/images and set `src` here ("/images/campus.jpg").
+ * While `src` is empty the slot shows a plain grey panel with its brief, so
  * the layout is visible; the hero simply keeps its portrait on ink.
  *
  * Real photographs only: no stock imagery, no AI portraits (see ASSETS.md).
  */
 export type PhotoSlot = {
-  src?: string;
+  /** "" until a picture is supplied. A path under /public, or an /uploads/... address from the admin panel. */
+  src: string;
   alt: string;
   /** What the picture should show, and the shape it is cropped to. */
   brief: string;
   ratio: string;
+  /** CSS object-position, e.g. "center", "right center", "70% 30%". Decides what stays in view when the picture is cropped. */
+  position: string;
 };
 
 export const photos = {
-  /** Optional full-width hero photograph. When set it replaces the cutout portrait and sits under a dark veil. */
+  /** The full-section hero background. It sits under a dark veil; until it is set the cutout portrait stands in. */
   hero: {
+    src: "",
     alt: "Amit Dave",
     brief: "Wide photograph of Amit at work, subject on the right, 2400 px wide or more",
     ratio: "16 / 9",
+    position: "center",
   },
   about: {
+    src: "",
     alt: "Amit Dave",
     brief: "Amit at work, landscape",
     ratio: "4 / 3",
+    position: "center",
   },
   newsroom: {
+    src: "",
     alt: "A television newsroom",
-    brief: "Newsroom or studio, portrait crop",
-    ratio: "4 / 5",
+    brief: "Newsroom or studio, square crop",
+    ratio: "1 / 1",
+    position: "center",
   },
   campus: {
+    src: "",
     alt: "The Nachiketa campus in Rajkot",
-    brief: "Nachiketa campus, portrait crop",
-    ratio: "4 / 5",
+    brief: "Nachiketa campus, square crop",
+    ratio: "1 / 1",
+    position: "center",
   },
   culture: {
+    src: "",
     alt: "A Shree Sailaxmi Foundation event",
-    brief: "Foundation event, portrait crop",
-    ratio: "4 / 5",
+    brief: "Foundation event, square crop",
+    ratio: "1 / 1",
+    position: "center",
   },
   service: {
+    src: "",
     alt: "Gujarat State Bharat Scouts & Guides",
-    brief: "Scouts & Guides, portrait crop",
-    ratio: "4 / 5",
+    brief: "Scouts & Guides, square crop",
+    ratio: "1 / 1",
+    position: "center",
   },
   values: {
+    src: "",
     alt: "Amit Dave",
     brief: "Amit with students or colleagues, landscape",
-    ratio: "5 / 4",
+    ratio: "3 / 2",
+    position: "center",
   },
 } satisfies Record<string, PhotoSlot>;

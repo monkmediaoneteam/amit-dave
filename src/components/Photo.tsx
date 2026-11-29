@@ -6,7 +6,7 @@ export function Photo({ slot, sizes = "(min-width: 900px) 40vw, 90vw" }: { slot:
   return (
     <div className="photo" style={{ aspectRatio: slot.ratio }}>
       {slot.src ? (
-        <Image src={slot.src} alt={slot.alt} fill sizes={sizes} />
+        <Image src={slot.src} alt={slot.alt} fill sizes={sizes} style={{ objectPosition: slot.position || "center" }} />
       ) : (
         <span className="photo-empty">
           <b>Photo to be added</b>

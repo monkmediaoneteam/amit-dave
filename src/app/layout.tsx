@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
-import { DraftBanner } from "@/components/Draft";
-import { JsonLd } from "@/components/JsonLd";
-import { Providers } from "@/components/Providers";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
 import { showDraft } from "@/content/draft";
-import { site } from "@/content/site";
+import { site as siteDefaults } from "@/content/site";
+import { getDoc } from "@/lib/content";
 import "./styles.css";
 
 const display = Inter_Tight({
@@ -31,31 +27,24 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: site.title, template: "%s · Amit Dave" },
-  description: site.description,
-  applicationName: "Amit Dave",
-  authors: [{ name: site.name, url: site.url }],
-  // A draft preview must never be indexed.
-  robots: showDraft ? { index: false, follow: false } : { index: true, follow: true },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getDoc("site");
+  return {
+    metadataBase: new URL(siteDefaults.url),
+    title: { default: site.title, template: `%s · ${site.name}` },
+    description: site.description,
+    applicationName: site.name,
+    authors: [{ name: site.name, url: siteDefaults.url }],
+    // A draft preview must never be indexed.
+    robots: showDraft ? { index: false, follow: false } : { index: true, follow: true },
+  };
+}
 
+/** Shell only. The public chrome is in (site)/layout.tsx; the admin panel has its own. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${display.variable} ${sans.variable}`} data-draft={showDraft ? "" : undefined}>
-      <body>
-        <a href="#main" className="skip">
-          Skip to content
-        </a>
-        <Providers>
-          <DraftBanner />
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </Providers>
-        <JsonLd />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

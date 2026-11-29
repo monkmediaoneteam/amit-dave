@@ -1,12 +1,13 @@
 import { visible } from "@/content/draft";
-import { press, proofCopy, recognition, testimonials } from "@/content/proof";
+import { getDoc } from "@/lib/content";
 import { ExtIcon } from "./ExtIcon";
 
 /**
  * Recognition, press and testimonials. Each renders nothing, heading included,
  * while its data is empty. There are no "coming soon" states for proof.
  */
-export function RecognitionSection() {
+export async function RecognitionSection() {
+  const { recognition, proofCopy } = await getDoc("proof");
   const items = recognition.filter((r) => visible(r.status));
   if (items.length === 0) return null;
   return (
@@ -35,7 +36,9 @@ export function RecognitionSection() {
   );
 }
 
-export function PressSection() {
+export async function PressSection() {
+  const { press: all, proofCopy } = await getDoc("proof");
+  const press = all.filter((p) => visible(p.status) && p.url);
   if (press.length === 0) return null;
   return (
     <section className="section" aria-labelledby="press-title">
@@ -65,7 +68,8 @@ export function PressSection() {
   );
 }
 
-export function TestimonialsSection() {
+export async function TestimonialsSection() {
+  const { testimonials, proofCopy } = await getDoc("proof");
   const items = testimonials.filter((t) => t.consentOnFile);
   if (items.length === 0) return null;
   return (

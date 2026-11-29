@@ -4,16 +4,18 @@ import { NextChapter } from "@/components/NextChapter";
 import { PageHead } from "@/components/PageHead";
 import { showDraft, visible } from "@/content/draft";
 import { pageMeta } from "@/content/meta";
-import { sections, story, timeline } from "@/content/story";
+import { defaults } from "@/content/defaults";
+import { getDoc } from "@/lib/content";
 
 export const metadata: Metadata = pageMeta({
-  title: story.title,
+  title: defaults.story.story.title,
   description:
     "From Gujarati television newsrooms to building a burdenless, skill-based school system: the journey of Amit Dave.",
   path: "/story",
 });
 
-export default function StoryPage() {
+export default async function StoryPage() {
+  const { sections, story, timeline } = await getDoc("story");
   const shown = sections.filter((s) => visible(s.status));
   const entries = timeline.filter((t) => visible(t.status));
 
@@ -27,7 +29,7 @@ export default function StoryPage() {
             <>
               <div className="story-side">
                 <h2 className="h2">{s.heading}</h2>
-                {s.when && visible(s.when.status) ? (
+                {s.when?.text && visible(s.when.status) ? (
                   <p className="story-when">
                     <Confirm inline note={s.when.note}>
                       {s.when.text}

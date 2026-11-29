@@ -2,8 +2,7 @@ import { GraduationCap, Landmark, Tv } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { hero } from "@/content/home";
-import { photos, type PhotoSlot } from "@/content/photos";
+import { getDoc } from "@/lib/content";
 import { Portrait } from "./Portrait";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -16,13 +15,14 @@ const icons = [GraduationCap, Landmark, Tv];
  * so it carries his three roles instead. With a hero photograph set in
  * photos.ts it runs full-bleed; without one the cutout portrait stands in.
  */
-export function Hero() {
-  const bg: PhotoSlot = photos.hero;
+export async function Hero() {
+  const [{ hero }, { photos }, { portrait }] = await Promise.all([getDoc("home"), getDoc("photos"), getDoc("site")]);
+  const bg = photos.hero;
   return (
     <section className="hero" data-tone="night" data-photo={bg.src ? "" : undefined} aria-labelledby="hero-title">
       {bg.src ? (
         <div className="hero-bg">
-          <Image src={bg.src} alt={bg.alt} fill priority sizes="100vw" />
+          <Image src={bg.src} alt={bg.alt} fill priority sizes="100vw" style={{ objectPosition: bg.position || "center" }} />
         </div>
       ) : null}
       <div className="wrap hero-grid">
@@ -44,7 +44,7 @@ export function Hero() {
             <p className="hero-sub">{hero.sub}</p>
           </div>
         </div>
-        {bg.src ? null : <Portrait />}
+        {bg.src ? null : <Portrait portrait={portrait} />}
       </div>
       <div className="wrap">
         <ul className="hero-roles rise" style={d(280)} aria-label="Roles">
