@@ -1,8 +1,9 @@
 /**
  * The five organisations. Logo files were supplied by the client and live in
- * /public/logos. Usage rights for the two broadcaster marks (ETV, TV9) are not
- * confirmed, so `logoStatus: "CONFIRM"` renders them as plain wordmarks in the
- * site's own type; the official logo appears in draft mode only.
+ * /public/logos, and all five are shown. The two broadcaster marks (ETV, TV9)
+ * are third-party trademarks; the owner chose to show them. To hide one again,
+ * set its `logoStatus` to "CONFIRM": it then renders as a plain wordmark (the
+ * real logo appears only in draft mode).
  */
 import type { Status } from "./types";
 
@@ -39,13 +40,13 @@ const raw = {
     id: "etv",
     name: "ETV Gujarati News",
     logo: { src: "/logos/etv.png", width: 450, height: 444 },
-    logoStatus: "CONFIRM",
+    logoStatus: "CLIENT",
   },
   tv9: {
     id: "tv9",
     name: "TV9 Gujarati",
     logo: { src: "/logos/tv9.png", width: 512, height: 512 },
-    logoStatus: "CONFIRM",
+    logoStatus: "CLIENT",
   },
 } as const satisfies Record<string, Org>;
 

@@ -30,9 +30,12 @@ export default async function MessagesPage() {
       {rows.length === 0 && !failed ? <p>No messages yet.</p> : null}
       <ul className="ad-messages">
         {rows.map((m) => (
-          <li key={m.id} data-unread={m.read ? undefined : ""}>
+          <li key={m.id}>
             <header>
-              <b>{m.name}</b>
+              <b>
+                {m.read ? null : <i className="ad-dot" role="img" aria-label="Unread" />}
+                {m.name}
+              </b>
               <a href={`mailto:${m.email}`}>{m.email}</a>
               {m.org ? <span>{m.org}</span> : null}
               <time dateTime={m.created_at.toISOString()}>

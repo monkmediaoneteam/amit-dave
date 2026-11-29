@@ -16,7 +16,8 @@ Content is edited at **`/admin`** and stored in **Neon Postgres**.
 | Variable | What it is |
 | --- | --- |
 | `DATABASE_URL` | The *pooled* connection string from the Neon dashboard |
-| `ADMIN_PASSWORD` | The admin password, at least 10 characters |
+| `ADMIN_EMAIL` | The admin's email: the login at `/admin` needs this **and** the password |
+| `ADMIN_PASSWORD` | The admin password, at least 10 characters (the sign-in form has an eye icon to check it) |
 | `ADMIN_SESSION_SECRET` | Optional long random string for signing sessions |
 
 Set them in Vercel (Project → Settings → Environment Variables) and redeploy; copy `.env.example` to `.env.local` for local work. The tables are created automatically on first use (`db/schema.sql` is the same thing for reference).
@@ -63,6 +64,6 @@ Every fact or block has a `status` (`VERIFIED`, `CLIENT`, `CONFIRM`); see `src/c
 1. **Sign-off.** Amit approves the content master document; then work through the `CONFIRM` items (run the draft preview to see them all).
 2. **Database and admin.** Create the Neon project, set the three variables above, sign in at `/admin`. Without a database the contact form falls back to opening the visitor's mail app.
 3. **Photography.** One small portrait so far. See `ASSETS.md`.
-4. **Logo rights.** ETV and TV9 are wordmarks until usage is confirmed.
+4. **Logo rights.** ETV and TV9 logos are shown at the owner's request; they are third-party marks, so confirm usage is fine.
 5. **Real-device test.** Checked in emulation only.
 6. **Domain / hosting.** Q33 is unclear about who holds the login.

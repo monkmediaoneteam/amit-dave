@@ -70,7 +70,7 @@ Every fact or block carries `VERIFIED`, `CLIENT` or `CONFIRM`. `CONFIRM` never r
 ## Photography
 
 - See `ASSETS.md` for the slot list. The supplied portrait is a 467 × 550 px cutout, capped at 460 px wide.
-- Broadcaster logos (ETV, TV9) render as wordmarks until usage rights are confirmed.
+- All five logos are shown, including the two broadcasters (ETV, TV9), by the owner's decision. They are third-party marks: set `logoStatus` to `CONFIRM` to fall back to a wordmark.
 
 ## Admin panel
 

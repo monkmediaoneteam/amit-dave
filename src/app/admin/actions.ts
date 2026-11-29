@@ -17,7 +17,7 @@ const SESSION_ENDED = "Your session has ended. Please sign in again.";
 const DENIED: Result = { ok: false, message: SESSION_ENDED };
 
 export async function login(_: string | null, form: FormData): Promise<string | null> {
-  const error = await signIn(String(form.get("password") ?? ""));
+  const error = await signIn(String(form.get("email") ?? ""), String(form.get("password") ?? ""));
   if (error) return error;
   redirect("/admin");
 }

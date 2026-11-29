@@ -11,7 +11,7 @@
 > 1. **Scouts years "2015–2018".** The master document tags them `CLIENT`; this inventory found the same range repeated on unrelated rows of the old template site. Role is published, years are not.
 > 2. **Technology skills (PHP, Joomla, Drupal, Magento, §7.4).** The master document tags them `CLIENT`; this inventory lists them among the old template's leftovers. The "quiet superpower" block and the technology sentence in the Scouts copy are draft-only.
 >
-> Also held as `CONFIRM`: every mention of Sairam Dave (publish only with Amit's OK), the Roots section, degree details, all years, the "first multimedia show" claim (softer line published), consultant titles, the foundation's reach figures, the four education principle tiles, the Dholakiya school link, nature-named classrooms, the Facebook link, ETV/TV9 logos (wordmarks shown instead).
+> Also held as `CONFIRM`: every mention of Sairam Dave (publish only with Amit's OK), the Roots section, degree details, all years, the "first multimedia show" claim (softer line published), consultant titles, the foundation's reach figures, the four education principle tiles, the Dholakiya school link, nature-named classrooms, the Facebook link, ETV/TV9 logos (now shown, by the owner's decision).
 
 The original inventory follows for reference.
 

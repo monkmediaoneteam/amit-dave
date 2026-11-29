@@ -4,19 +4,21 @@ import { redirect } from "next/navigation";
 import { ensureSchema, hasDb, sql } from "./db";
 
 /**
- * Admin sign-in: one password (ADMIN_PASSWORD) and a signed, http-only session
- * cookie. Every admin page and every admin action calls `requireAdmin()` or
+ * Admin sign-in: the admin's email (ADMIN_EMAIL) and password (ADMIN_PASSWORD),
+ * then a signed, http-only session cookie. Every admin page and every admin action calls `requireAdmin()` or
  * `isAdmin()` itself; hiding a page is not treated as protection.
  */
 const COOKIE = "admin_session";
 const DAYS = 7;
 
-export const adminConfigured = () => (process.env.ADMIN_PASSWORD ?? "").length >= 10;
+export const adminEmail = () => (process.env.ADMIN_EMAIL ?? "").trim().toLowerCase();
+export const adminConfigured = () =>
+  (process.env.ADMIN_PASSWORD ?? "").length >= 10 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminEmail());
 
 function secret() {
   return (
     process.env.ADMIN_SESSION_SECRET ||
-    createHash("sha256").update(`${process.env.ADMIN_PASSWORD}|${process.env.DATABASE_URL ?? ""}`).digest("hex")
+    createHash("sha256").update(`${adminEmail()}|${process.env.ADMIN_PASSWORD}|${process.env.DATABASE_URL ?? ""}`).digest("hex")
   );
 }
 const sign = (exp: string) => createHmac("sha256", secret()).update(exp).digest("hex");
@@ -39,7 +41,7 @@ export async function requireAdmin(): Promise<void> {
 }
 
 /** Returns null on success, otherwise the message to show. */
-export async function signIn(password: string): Promise<string | null> {
+export async function signIn(email: string, password: string): Promise<string | null> {
   if (!adminConfigured()) return "The admin panel is not set up yet.";
 
   // Slow down guessing: at most 8 failed attempts in any 15 minutes.
@@ -53,7 +55,10 @@ export async function signIn(password: string): Promise<string | null> {
     }
   }
 
-  if (!same(password, process.env.ADMIN_PASSWORD as string)) {
+  // Both are always compared, so the response does not reveal which one was wrong.
+  const emailOk = same(email.trim().toLowerCase(), adminEmail());
+  const passwordOk = same(password, process.env.ADMIN_PASSWORD as string);
+  if (!(emailOk && passwordOk)) {
     await new Promise((r) => setTimeout(r, 700));
     if (hasDb) {
       try {
@@ -61,7 +66,7 @@ export async function signIn(password: string): Promise<string | null> {
         await sql()`delete from login_attempts where at < now() - interval '1 day'`;
       } catch {}
     }
-    return "That password is not correct.";
+    return "That email or password is not correct.";
   }
 
   const exp = String(Date.now() + DAYS * 864e5);

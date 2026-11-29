@@ -29,12 +29,14 @@ export default async function AdminHome() {
         the live site until its status is changed.
       </p>
       {dbError ? <p className="ad-warn">The database could not be reached. Check the DATABASE_URL setting.</p> : null}
-      <ul className="ad-cards">
+      <ul className="ad-rows">
         {docKeys.map((k) => (
           <li key={k}>
             <Link href={`/admin/edit/${k}`}>
-              <b>{docInfo[k].title}</b>
-              <span>{docInfo[k].about}</span>
+              <div>
+                <b>{docInfo[k].title}</b>
+                <span>{docInfo[k].about}</span>
+              </div>
               <small>
                 {edited[k]
                   ? `Edited ${edited[k].toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })}`
