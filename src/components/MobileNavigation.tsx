@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Drawer } from "vaul";
-import { nav, site } from "@/content/site";
+import type { NavItem } from "@/content/site";
 
 /**
  * Vaul bottom sheet: drag it down (or flick it) to dismiss, Escape closes,
  * focus is trapped and returned. Picked from the curated list instead of hand-rolled.
  */
-export function MobileNavigation() {
+export function MobileNavigation({ nav, email }: { nav: NavItem[]; email: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -48,7 +48,7 @@ export function MobileNavigation() {
             </ul>
           </nav>
           <p className="drawer-foot">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`mailto:${email}`}>{email}</a>
           </p>
         </Drawer.Content>
       </Drawer.Portal>

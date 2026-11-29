@@ -3,6 +3,7 @@
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import type { NavItem } from "@/content/site";
 import { MobileNavigation } from "./MobileNavigation";
 import { NavLinks } from "./NavLinks";
 
@@ -11,7 +12,7 @@ import { NavLinks } from "./NavLinks";
  * head; once you scroll it turns to white paper. It leaves while you read down
  * and returns the moment you scroll up or tab into it.
  */
-export function SiteHeader() {
+export function SiteHeader({ nav, email }: { nav: NavItem[]; email: string }) {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -39,9 +40,9 @@ export function SiteHeader() {
           Amit Dave
         </Link>
         <nav className="nav" aria-label="Primary">
-          <NavLinks />
+          <NavLinks nav={nav} />
         </nav>
-        <MobileNavigation />
+        <MobileNavigation nav={nav} email={email} />
       </div>
     </motion.header>
   );

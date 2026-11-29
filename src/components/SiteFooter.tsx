@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { visible } from "@/content/draft";
-import { nav, site, socials } from "@/content/site";
+import { buildNav } from "@/content/site";
+import { getDoc } from "@/lib/content";
 import { Confirm } from "./Draft";
 import { ExtIcon } from "./ExtIcon";
 
 /** After the reference: links and the email pill, the name at full width, then the small print. */
-export function SiteFooter() {
+export async function SiteFooter() {
+  const [{ site, socials }, { articles }] = await Promise.all([getDoc("site"), getDoc("writing")]);
+  const nav = buildNav(articles.length > 0);
   const shownSocials = socials.filter((s) => visible(s.status));
   const [first, ...rest] = site.name.split(" ");
   return (
@@ -28,7 +31,7 @@ export function SiteFooter() {
           {first} <span>{rest.join(" ")}</span>
         </p>
         <div className="foot-legal">
-          <span>© 2026 Amit Dave</span>
+          <span>© 2026 {site.name}</span>
           {shownSocials.length > 0 ? (
             <ul className="foot-social" aria-label="Social profiles">
               {shownSocials.map((s) => {

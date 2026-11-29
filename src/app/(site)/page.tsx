@@ -9,12 +9,13 @@ import { Photo } from "@/components/Photo";
 import { Stand } from "@/components/Stand";
 import { PressSection, RecognitionSection, TestimonialsSection } from "@/components/Proof";
 import { visible } from "@/content/draft";
-import { about, arenas, leading, mission, numbers, strip, values } from "@/content/home";
-import { photos } from "@/content/photos";
-import { orgs } from "@/content/organisations";
-import { site, topics } from "@/content/site";
+import { type OrgId, orgs } from "@/content/organisations";
+import type { PhotoSlot } from "@/content/photos";
+import { getDoc } from "@/lib/content";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getDoc("site");
+  return {
   title: { absolute: site.title },
   alternates: { canonical: "/" },
   openGraph: {
@@ -26,9 +27,16 @@ export const metadata: Metadata = {
     url: site.url,
   },
   twitter: { card: "summary_large_image", title: site.title, description: site.description },
-};
+  };
+}
 
-export default function Home() {
+export default async function Home() {
+  const [{ about, arenas, leading, mission, numbers, strip, values }, { photos }, { topics }] = await Promise.all([
+    getDoc("home"),
+    getDoc("photos"),
+    getDoc("site"),
+  ]);
+  const slots: Record<string, PhotoSlot> = photos;
   const shownNumbers = numbers.filter((n) => visible(n.status));
 
   return (
@@ -42,11 +50,13 @@ export default function Home() {
             {strip.heading}
           </h2>
           <ul className="strip-list">
-            {strip.orgs.map((id) => (
-              <li key={id}>
-                <OrgLogo org={orgs[id]} />
-              </li>
-            ))}
+            {strip.orgs
+              .filter((id) => id in orgs)
+              .map((id) => (
+                <li key={id}>
+                  <OrgLogo org={orgs[id as OrgId]} />
+                </li>
+              ))}
           </ul>
         </div>
       </section>
@@ -99,7 +109,7 @@ export default function Home() {
                   </span>
                   <h3 className="h3">{c.title}</h3>
                   <p>{c.line}</p>
-                  <Photo slot={photos[c.photo]} sizes="(min-width: 1000px) 22vw, 78vw" />
+                  <Photo slot={slots[c.photo] ?? photos.about} sizes="(min-width: 1000px) 22vw, 78vw" />
                 </Link>
               </li>
             ))}
@@ -120,8 +130,8 @@ export default function Home() {
             <em>Leading</em> today
           </h2>
           <ul className="lead-cards">
-            {leading.map((c) => {
-              const org = orgs[c.orgId];
+            {leading.filter((c) => c.orgId in orgs && visible(c.status)).map((c) => {
+              const org = orgs[c.orgId as OrgId];
               return (
                 <li key={c.orgId} className="reveal">
                   <article className="lead-card">

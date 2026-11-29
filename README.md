@@ -9,6 +9,25 @@ npm run build    # every page prerenders statically
 npm run start
 ```
 
+## Admin panel and database
+
+Content is edited at **`/admin`** and stored in **Neon Postgres**.
+
+| Variable | What it is |
+| --- | --- |
+| `DATABASE_URL` | The *pooled* connection string from the Neon dashboard |
+| `ADMIN_PASSWORD` | The admin password, at least 10 characters |
+| `ADMIN_SESSION_SECRET` | Optional long random string for signing sessions |
+
+Set them in Vercel (Project → Settings → Environment Variables) and redeploy; copy `.env.example` to `.env.local` for local work. The tables are created automatically on first use (`db/schema.sql` is the same thing for reference).
+
+- **How it works.** `src/content/*.ts` holds the default content. Saving a section in the admin panel stores an edited copy in `site_content`; `getDoc()` (`src/lib/content.ts`) returns that copy when it exists. Pages are prerendered and refreshed the moment a section is saved. If the database is unreachable the site serves the defaults.
+- **Sections:** Home, Pictures, Story, Journalism & Media, Education, Culture & Community, Recognition/press/testimonials, Writing, Site details. Lists can be added to, reordered and trimmed. "Restore original" discards the saved copy.
+- **Status tags** are editable. `CONFIRM` items stay hidden on the live site; new list entries start as `CONFIRM`.
+- **Pictures** upload from the panel, are shrunk in the browser (max 2400px), stored in `site_images` and served at `/uploads/<id>`.
+- **Messages.** The contact form stores enquiries in `messages`; read them at `/admin/messages`. No email is sent.
+- **Not editable in the panel:** navigation, organisation logos, page titles for search engines on inner pages, layout.
+
 ## Draft preview
 
 ```powershell
@@ -42,7 +61,7 @@ Every fact or block has a `status` (`VERIFIED`, `CLIENT`, `CONFIRM`); see `src/c
 ## Before launch
 
 1. **Sign-off.** Amit approves the content master document; then work through the `CONFIRM` items (run the draft preview to see them all).
-2. **Contact form.** Without `NEXT_PUBLIC_FORM_ENDPOINT` it composes an email in the visitor's mail app. Set that variable to a form handler (JSON POST) routed to the address Amit specifies to get the in-page "message received" state.
+2. **Database and admin.** Create the Neon project, set the three variables above, sign in at `/admin`. Without a database the contact form falls back to opening the visitor's mail app.
 3. **Photography.** One small portrait so far. See `ASSETS.md`.
 4. **Logo rights.** ETV and TV9 are wordmarks until usage is confirmed.
 5. **Real-device test.** Checked in emulation only.

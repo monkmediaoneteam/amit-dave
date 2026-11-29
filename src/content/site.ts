@@ -1,5 +1,4 @@
 import type { Status } from "./types";
-import { articles } from "./writing";
 
 export const site = {
   name: "Amit Dave",
@@ -13,17 +12,19 @@ export const site = {
   brandLine: "Newsroom. Classroom. Culture.",
 } as const;
 
-type NavItem = { href: string; label: string; short?: string };
+export type NavItem = { href: string; label: string; short?: string };
 
 /** Writing joins the navigation only once at least one piece is published. */
-export const nav: NavItem[] = [
-  { href: "/story", label: "Story" },
-  { href: "/media", label: "Journalism & Media", short: "Media" },
-  { href: "/education", label: "Education" },
-  { href: "/culture", label: "Culture & Community", short: "Culture" },
-  ...(articles.length > 0 ? [{ href: "/writing", label: "Writing" }] : []),
-  { href: "/contact", label: "Contact" },
-];
+export function buildNav(hasWriting: boolean): NavItem[] {
+  return [
+    { href: "/story", label: "Story" },
+    { href: "/media", label: "Journalism & Media", short: "Media" },
+    { href: "/education", label: "Education" },
+    { href: "/culture", label: "Culture & Community", short: "Culture" },
+    ...(hasWriting ? [{ href: "/writing", label: "Writing" }] : []),
+    { href: "/contact", label: "Contact" },
+  ];
+}
 
 /** Only profiles Amit supplies. CONFIRM entries never reach production. */
 export const socials: { label: string; href: string; status: Status; note?: string }[] = [

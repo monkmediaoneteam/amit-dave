@@ -22,8 +22,8 @@ export const recognition: Recognition[] = []; // SLOT
 export type PressItem = {
   outlet: string;
   headline: string;
-  /** Leave undefined until the publication date is confirmed. */
-  date?: string;
+  /** Leave "" until the publication date is confirmed. */
+  date: string;
   url: string;
   language: "Gujarati" | "English" | "Hindi";
   status: "VERIFIED";
@@ -32,7 +32,7 @@ export const press: PressItem[] = [
   {
     outlet: "YourStory (Gujarati)",
     headline: "‘Nachiketa’: a school where every child receives a tulsi plant on admission",
-    // date: CONFIRM
+    date: "",
     url: "https://yourstory.com/gujarati/670da561d4--quot-nachiketa-39-are-the-same-as-you-take-your-child-to-a-school-where-admission-basil-",
     language: "Gujarati",
     status: "VERIFIED",

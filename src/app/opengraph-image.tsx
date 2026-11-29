@@ -15,7 +15,7 @@ export default async function OpengraphImage() {
     (
       <div style={{ display: "flex", width: "100%", height: "100%", background: "#131218" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, padding: "0 72px" }}>
-          <div style={{ display: "flex", fontSize: 24, letterSpacing: 5, color: "#b9a6ff" }}>RAJKOT, GUJARAT</div>
+          <div style={{ display: "flex", fontSize: 24, letterSpacing: 5, color: "#f58a1f" }}>RAJKOT, GUJARAT</div>
           <div style={{ display: "flex", marginTop: 20, fontSize: 124, letterSpacing: -4, lineHeight: 1, color: "#ffffff" }}>
             Amit Dave
           </div>

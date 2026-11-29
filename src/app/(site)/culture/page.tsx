@@ -5,28 +5,21 @@ import { ExtIcon } from "@/components/ExtIcon";
 import { OrgLogo } from "@/components/OrgLogo";
 import { PageHead } from "@/components/PageHead";
 import { visible } from "@/content/draft";
-import {
-  culture,
-  foundationIntro,
-  missionLines,
-  pastEvents,
-  philosophy,
-  programmes,
-  reach,
-  scouts,
-  technology,
-} from "@/content/culture";
+import { defaults } from "@/content/defaults";
+import { getDoc } from "@/lib/content";
 import { pageMeta } from "@/content/meta";
 import { orgs } from "@/content/organisations";
 
 export const metadata: Metadata = pageMeta({
-  title: culture.title,
+  title: defaults.culture.culture.title,
   description:
     "Chairman of the Shree Sailaxmi Foundation, preserving Gujarat’s language, folk arts and stories.",
   path: "/culture",
 });
 
-export default function CulturePage() {
+export default async function CulturePage() {
+  const { culture, foundationIntro, missionLines, pastEvents, philosophy, programmes, reach, scouts, technology } =
+    await getDoc("culture");
   const figures = reach.filter((r) => visible(r.status));
   const foundation = orgs.sailaxmi;
 

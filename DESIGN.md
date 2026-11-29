@@ -8,14 +8,21 @@ The owner supplied a **reference landing page** (a personal-brand template: dark
 
 Where the reference shows proof we do not have (statistics, client logos, testimonials, blog posts, a video), the slot is filled with confirmed content or left out: the hero strip carries his three roles, the feature panel carries the mission, testimonials and writing stay hidden until real entries exist. A premium presentation must never make unverified content look verified.
 
-This supersedes earlier rules: violet is now the accent, soft lavender washes are allowed, and text may sit over the hero photograph under a dark veil.
+Text may sit over the hero photograph under a dark veil.
 
-## Colour
+## Colour (saffron, 2026-11-29 third round)
 
-- Paper `#FFF`, ink `#131218`, violet accent `#6D4DE0` (press `#5939C9`, soft `#B9A6FF` on ink), tint `#F5F2FD`, lilac `#E6DEFA` (empty photo slots). Draft yellow `#FFD84D` is reserved for "Needs confirmation".
-- One gradient only: `--wash`, the pale lavender-to-white wash behind the institutions strip and the mission panel. No other gradients, no saturated colour slabs larger than a card.
-- Tokens live in `src/app/styles.css`. Never a raw hex in a component. Tones: `data-tone="tint" | "night" | "wash"`; text from `--fg` / `--fg-2`, accent from `--mark`.
-- Night tone: hero, page heads, the mission panel. The footer is white.
+The owner asked for saffron in place of the reference's purple, and for a tighter, less spaced-out page.
+
+- Paper `#FFF`, ink `#131218`, saffron `#F58A1F` (press `#E27508`), tint `#F5F5F7` (neutral, never beige), draft yellow `#FFE45C`.
+- **Saffron is a background for ink text** (buttons, the first arena card, the portrait arch). White text on saffron fails contrast, so never use it.
+- **Accent-coloured text on white uses `--accent-ink` `#B84C00`**; on ink it uses `--accent-soft` `#FFB066`. Components use `--mark`, which picks the right one per tone.
+- One gradient: `--wash`, a pale saffron-to-white wash behind the institutions strip and mission panel. The hero photograph also carries a dark veil (left-weighted on wide screens) so the headline stays readable.
+- Tokens live in `src/app/styles.css`. Never a raw hex in a component.
+
+## Density
+
+Section padding is `--section` (48 to 88px). Keep new sections on that token; do not add taller bespoke padding. Checked at 360, 390, 768, 1024 and 1440px with no horizontal overflow.
 
 ## Typography
 
@@ -24,9 +31,9 @@ This supersedes earlier rules: violet is now the accent, soft lavender washes ar
 
 ## Components
 
-- **Buttons** are violet pills with a white arrow disc (`.btn`); ghost variant for secondary.
-- **Cards** have a 20px radius (`--r`). Arena cards: the first is violet, the rest turn violet on hover.
-- **Picture slots** come from `src/content/photos.ts` via `<Photo>`. An empty slot shows a lilac panel with its brief so the owner can see where each picture goes; set `src` to fill it. The hero keeps the cutout portrait in a violet arch until a wide hero photograph is set.
+- **Buttons** are saffron pills with ink text and an ink arrow disc (`.btn`); ghost variant for secondary.
+- **Cards** have a 20px radius (`--r`). Arena cards: the first is saffron, the rest turn saffron on hover.
+- **Picture slots** come from `src/content/photos.ts` via `<Photo>`. An empty slot shows a grey panel with its brief; pictures are uploaded in the admin panel. The hero is a full-section background photograph; until one is uploaded the cutout portrait stands in a saffron arch.
 - Empty proof SLOTS (recognition, testimonials, selected work, writing) render nothing, heading included. No "coming soon".
 - One rounded dark statement panel per page (mission on Home, values on Media, the foundation's four words on Culture).
 - Footer: links and email pill, the name at full width (second word greyed), small print.
@@ -64,3 +71,7 @@ Every fact or block carries `VERIFIED`, `CLIENT` or `CONFIRM`. `CONFIRM` never r
 
 - See `ASSETS.md` for the slot list. The supplied portrait is a 467 × 550 px cutout, capped at 460 px wide.
 - Broadcaster logos (ETV, TV9) render as wordmarks until usage rights are confirmed.
+
+## Admin panel
+
+`/admin` has its own plain stylesheet (`src/app/admin/admin.css`) and layout, separate from the public site. Keep it dense and utilitarian; do not bring the public site's display styling into it.

@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { nextChapter } from "@/content/home";
+import { getDoc } from "@/lib/content";
 
 /** "What's next": stated intent only, never announced work. Used on Home and at the end of Story. */
-export function NextChapter() {
+export async function NextChapter() {
+  const { nextChapter } = await getDoc("home");
   return (
     <section className="section next" data-tone="tint" aria-labelledby="next-title">
       <div className="wrap next-grid">

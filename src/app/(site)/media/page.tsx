@@ -4,17 +4,19 @@ import { BlockText, Blocks, Confirm } from "@/components/Draft";
 import { ExtIcon } from "@/components/ExtIcon";
 import { PageHead } from "@/components/PageHead";
 import { visible } from "@/content/draft";
-import { creed, intro, media, mediaWork, roleCards } from "@/content/media";
+import { defaults } from "@/content/defaults";
+import { getDoc } from "@/lib/content";
 import { pageMeta } from "@/content/meta";
 
 export const metadata: Metadata = pageMeta({
-  title: media.title,
+  title: defaults.media.media.title,
   description:
     "Bulletin producer at ETV Gujarati News, Senior Producer at TV9 Gujarati: Amit Dave’s newsroom years.",
   path: "/media",
 });
 
-export default function MediaPage() {
+export default async function MediaPage() {
+  const { creed, intro, media, mediaWork, roleCards } = await getDoc("media");
   const cards = roleCards.filter((c) => visible(c.status));
   const works = mediaWork.filter((w) => visible(w.status));
 

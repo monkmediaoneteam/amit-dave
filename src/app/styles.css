@@ -1,8 +1,9 @@
 /* ───────────────────────────────────────────────────────────────
    amitdave.net
    Follows the owner's reference landing page (2026-11-29): white paper,
-   near-black ink, one violet accent, soft lavender washes, pill buttons,
-   rounded cards, photo-led sections. Display: Inter Tight. Text: Inter.
+   near-black ink, one saffron accent, a soft saffron wash, pill buttons,
+   rounded cards, photo-led sections. Saffron is a background for ink text;
+   on white, accent-coloured text uses the deeper --accent-ink for contrast. Display: Inter Tight. Text: Inter.
    Rules and the reasons behind them are in DESIGN.md.
    ─────────────────────────────────────────────────────────────── */
 
@@ -10,37 +11,38 @@
   --paper: #ffffff;
   --ink: #131218;
   --panel: #24212f;
-  --accent: #6d4de0;
-  --accent-press: #5939c9;
-  --accent-soft: #b9a6ff;
-  --tint: #f5f2fd;
-  --lilac: #e6defa;
-  --draft: #ffd84d;
-  --wash: linear-gradient(180deg, #e7defb 0%, #f6f3fe 58%, #ffffff 100%);
+  --accent: #f58a1f;
+  --accent-press: #e27508;
+  --accent-ink: #b84c00;
+  --accent-soft: #ffb066;
+  --tint: #f5f5f7;
+  --lilac: #ececf0;
+  --draft: #ffe45c;
+  --wash: linear-gradient(180deg, #ffe6cc 0%, #fff5ea 58%, #ffffff 100%);
 
   --bg: var(--paper);
   --fg: var(--ink);
-  --fg-2: #5a5770;
-  --line: #e8e3f3;
-  --mark: var(--accent);
+  --fg-2: #5b5a66;
+  --line: #e6e5ec;
+  --mark: var(--accent-ink);
   --card: #ffffff;
 
   --font-display: var(--f-display), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-sans: var(--f-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --t-small: 0.9375rem;
-  --t-body: 1.0625rem;
+  --t-body: 1rem;
   --t-lede: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
   --t-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
-  --t-h2: clamp(2rem, 1.3rem + 2.3vw, 3.25rem);
-  --t-h1: clamp(2.75rem, 1.4rem + 5.2vw, 5.5rem);
-  --t-mega: clamp(2.125rem, 1rem + 4.6vw, 4.75rem);
+  --t-h2: clamp(1.75rem, 1.25rem + 1.9vw, 2.75rem);
+  --t-h1: clamp(2.375rem, 1.4rem + 4.2vw, 4.5rem);
+  --t-mega: clamp(1.875rem, 1rem + 3.8vw, 3.75rem);
 
-  --gutter: clamp(20px, 4.5vw, 4.5rem);
-  --max: 82rem;
-  --section: clamp(72px, 8.5vw, 136px);
+  --gutter: clamp(18px, 4vw, 3.5rem);
+  --max: 78rem;
+  --section: clamp(48px, 5.6vw, 88px);
   --measure: 40rem;
-  --mast: 80px;
+  --mast: 72px;
   --r: 20px;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -49,7 +51,7 @@
 
 [data-tone="tint"] {
   --bg: var(--tint);
-  --line: #ddd5f0;
+  --line: #dcdbe3;
 }
 [data-tone="night"] {
   --bg: var(--ink);
@@ -168,7 +170,7 @@ em {
 }
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
 }
 :focus-visible {
   outline: 2px solid var(--mark);
@@ -263,9 +265,9 @@ em {
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   transition:
     background-color 180ms var(--ease-out),
@@ -279,8 +281,8 @@ em {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #fff;
-  color: var(--accent);
+  background: var(--ink);
+  color: #fff;
   font-size: 1rem;
   line-height: 1;
   transition: transform 200ms var(--ease-out);
@@ -458,7 +460,7 @@ em {
 }
 .mast[data-scrolled] .nav a.nav-cta {
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
 }
 @media (hover: hover) and (pointer: fine) {
   .mast .nav a.nav-cta:hover {
@@ -467,7 +469,7 @@ em {
   }
   .mast[data-scrolled] .nav a.nav-cta:hover {
     background: var(--accent-press);
-    color: #fff;
+    color: var(--ink);
   }
 }
 .menu-btn {
@@ -520,7 +522,7 @@ em {
   letter-spacing: -0.02em;
 }
 .drawer-list a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .drawer-foot {
   margin-top: 20px;
@@ -550,7 +552,7 @@ em {
   text-align: center;
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: #6f6792;
+  color: #6b6a76;
 }
 .photo-empty b {
   font-weight: 600;
@@ -571,24 +573,37 @@ em {
 .hero-bg img {
   object-fit: cover;
 }
+/* the veil keeps the headline readable on any photograph: even on phones, left-weighted on wide screens */
 .hero-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(19 18 24 / 0.62);
+  background: rgb(19 18 24 / 0.68);
+}
+@media (min-width: 860px) {
+  .hero-bg::after {
+    background: linear-gradient(90deg, rgb(19 18 24 / 0.9) 0%, rgb(19 18 24 / 0.66) 45%, rgb(19 18 24 / 0.28) 100%);
+  }
 }
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 .hero-main {
-  padding-top: calc(var(--mast) + clamp(40px, 8vw, 104px));
-  padding-bottom: clamp(40px, 6vw, 96px);
+  padding-top: calc(var(--mast) + clamp(28px, 5vw, 64px));
+  padding-bottom: clamp(32px, 4.5vw, 64px);
+}
+.hero[data-photo] .hero-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 46rem;
+  min-height: clamp(26rem, 74svh, 40rem);
 }
 .hero-title {
   margin-top: 20px;
   font-family: var(--font-display);
-  font-size: clamp(2.375rem, 1rem + 5.6vw, 5.25rem);
+  font-size: clamp(2.125rem, 1rem + 4.6vw, 4.5rem);
   line-height: 1.04;
   letter-spacing: -0.035em;
 }
@@ -600,7 +615,7 @@ em {
   flex-wrap: wrap;
   align-items: center;
   gap: 18px 28px;
-  margin-top: clamp(28px, 3.4vw, 44px);
+  margin-top: clamp(22px, 2.6vw, 34px);
 }
 .hero-sub {
   max-width: 21rem;
@@ -612,7 +627,7 @@ em {
   position: relative;
   justify-self: center;
   align-self: end;
-  width: min(86%, 380px);
+  width: min(72%, 300px);
 }
 .hero-figure::before {
   content: "";
@@ -631,8 +646,8 @@ em {
 .hero-roles li {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-block: 20px;
+  gap: 14px;
+  padding-block: 14px;
 }
 .hero-roles li + li {
   border-top: 1px solid color-mix(in srgb, #fff 16%, transparent);
@@ -662,7 +677,7 @@ em {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .hero-roles li {
-    padding: 28px 28px 30px 0;
+    padding: 20px 24px 22px 0;
   }
   .hero-roles li + li {
     border-top: 0;
@@ -674,15 +689,15 @@ em {
   .hero-grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: clamp(24px, 4vw, 64px);
-    min-height: min(82svh, 46rem);
+    min-height: min(72svh, 38rem);
   }
   .hero-main {
     align-self: center;
   }
   .hero-figure {
     justify-self: end;
-    width: min(100%, 460px);
-    margin-top: calc(var(--mast) + 16px);
+    width: min(100%, 420px);
+    margin-top: calc(var(--mast) + 12px);
   }
   .hero[data-photo] .hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -692,7 +707,7 @@ em {
 /* ── institutions strip ────────────────────────────────────── */
 
 .strip {
-  padding-block: clamp(56px, 6vw, 88px) clamp(48px, 6vw, 80px);
+  padding-block: clamp(36px, 4vw, 56px);
   text-align: center;
 }
 .strip-title {
@@ -700,7 +715,7 @@ em {
   font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
   font-weight: 500;
   letter-spacing: -0.025em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .strip-list {
   display: flex;
@@ -708,7 +723,7 @@ em {
   align-items: center;
   justify-content: center;
   gap: 24px clamp(28px, 5vw, 72px);
-  margin-top: 36px;
+  margin-top: 24px;
 }
 .logo {
   display: grid;
@@ -742,7 +757,7 @@ em {
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.025em;
-  color: #6f6c82;
+  color: #63626e;
   white-space: nowrap;
 }
 
@@ -770,12 +785,12 @@ em {
   padding: 22px 24px;
   border-radius: var(--r);
   background: var(--paper);
-  box-shadow: 0 18px 50px rgb(60 40 140 / 0.14);
+  box-shadow: 0 18px 50px rgb(40 30 10 / 0.14);
 }
 .about-card small {
   display: block;
   font-size: 0.8125rem;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .about-card b {
   display: block;
@@ -786,7 +801,7 @@ em {
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
-@media (min-width: 900px) {
+@media (min-width: 760px) {
   .about {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: clamp(40px, 6vw, 96px);
@@ -808,29 +823,29 @@ em {
 .lead-cards {
   display: grid;
   gap: 20px;
-  margin-top: clamp(36px, 5vw, 72px);
+  margin-top: clamp(22px, 2.8vw, 40px);
 }
 .lead-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   height: 100%;
-  padding: clamp(28px, 4vw, 64px);
+  padding: clamp(22px, 2.6vw, 36px);
   background: var(--paper);
   border-radius: var(--r);
 }
 .lead-card .eyebrow {
-  margin-top: clamp(28px, 4vw, 56px);
+  margin-top: clamp(18px, 2vw, 26px);
 }
 .lead-card .h3 {
   margin-top: 10px;
-  font-size: clamp(1.875rem, 1.3rem + 2vw, 3rem);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
 .lead-card > p:not(.eyebrow) {
-  margin-top: 20px;
-  margin-bottom: 32px;
+  margin-top: 12px;
+  margin-bottom: 22px;
   color: var(--fg-2);
   max-width: 34rem;
 }
@@ -884,7 +899,7 @@ em {
   grid-auto-flow: column;
   grid-auto-columns: min(78vw, 300px);
   gap: 16px;
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(20px, 2.4vw, 32px);
   margin-inline: calc(var(--gutter) * -1);
   padding-inline: var(--gutter);
   overflow-x: auto;
@@ -953,29 +968,27 @@ em {
 .arenas li:first-child .arena {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
 }
 .arenas li:first-child .arena p {
-  color: #e6defa;
+  color: #3a2a12;
 }
 .arenas li:first-child .arena-go {
-  background: #fff;
-  border-color: #fff;
-  color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
 @media (hover: hover) and (pointer: fine) {
   .arena:hover {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
   }
   .arena:hover p {
-    color: #e6defa;
+    color: #3a2a12;
   }
   .arena:hover .arena-go {
-    background: #fff;
-    border-color: #fff;
-    color: var(--accent);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
   }
 }
 .sec-foot {
@@ -998,7 +1011,7 @@ em {
 .stand {
   display: grid;
   gap: 32px;
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(20px, 2.4vw, 32px);
 }
 .stand-list {
   display: grid;
@@ -1053,7 +1066,7 @@ em {
   color: var(--ink);
   transform: rotate(90deg);
 }
-@media (min-width: 900px) {
+@media (min-width: 760px) {
   .stand {
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: clamp(32px, 5vw, 72px);
@@ -1064,14 +1077,14 @@ em {
 /* ── mission panel (the reference's rounded feature block) ─── */
 
 .mission {
-  padding-block: clamp(56px, 7vw, 104px);
+  padding-block: clamp(36px, 4.5vw, 64px);
   background: var(--wash);
   text-align: center;
 }
 .mission > .wrap {
   width: calc(100% - 2 * var(--gutter));
   max-width: 68rem;
-  padding: clamp(64px, 9vw, 136px) clamp(22px, 5vw, 80px);
+  padding: clamp(44px, 6vw, 88px) clamp(20px, 5vw, 72px);
   border-radius: 28px;
   background: var(--ink);
 }
@@ -1175,7 +1188,7 @@ em {
 .tiles {
   display: grid;
   gap: 16px;
-  margin-top: clamp(36px, 5vw, 72px);
+  margin-top: clamp(22px, 2.8vw, 40px);
 }
 .tiles li {
   display: grid;
@@ -1209,7 +1222,7 @@ em {
   right: clamp(26px, 3vw, 44px);
   font-size: 1.5rem;
   line-height: 1.4;
-  color: var(--accent);
+  color: var(--accent-ink);
   transition:
     transform 200ms var(--ease-out),
     color 200ms var(--ease-out);
@@ -1239,7 +1252,7 @@ em {
 /* ── footer ────────────────────────────────────────────────── */
 
 .foot {
-  padding-block: clamp(40px, 5vw, 64px) 28px;
+  padding-block: clamp(32px, 4vw, 48px) 22px;
   overflow: clip;
 }
 .foot-row {
@@ -1272,11 +1285,11 @@ em {
 }
 @media (hover: hover) and (pointer: fine) {
   .foot a:hover {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 }
 .foot-name {
-  margin-block: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 36px);
+  margin-block: clamp(20px, 3vw, 40px) clamp(14px, 2vw, 24px);
   font-family: var(--font-display);
   font-size: min(21vw, 17.4rem);
   font-weight: 600;
@@ -1286,7 +1299,7 @@ em {
   margin-left: -0.04em;
 }
 .foot-name span {
-  color: #cdc9da;
+  color: #cfced6;
 }
 .foot-legal {
   display: flex;
@@ -1301,8 +1314,8 @@ em {
 /* ── page head ─────────────────────────────────────────────── */
 
 .ph {
-  padding-top: calc(var(--mast) + clamp(56px, 9vw, 136px));
-  padding-bottom: clamp(56px, 8vw, 120px);
+  padding-top: calc(var(--mast) + clamp(32px, 5vw, 72px));
+  padding-bottom: clamp(32px, 4.5vw, 64px);
 }
 .ph h1 {
   margin-top: 20px;
@@ -1345,7 +1358,7 @@ em {
 }
 .prose-lead > p:first-child strong {
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .split {
@@ -1377,7 +1390,7 @@ em {
 .story {
   padding-block: var(--section);
   display: grid;
-  gap: clamp(64px, 8vw, 128px);
+  gap: clamp(36px, 4.5vw, 64px);
 }
 .story-row-in {
   display: grid;
@@ -1407,7 +1420,7 @@ em {
 
 .timeline,
 .rows {
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(20px, 2.4vw, 32px);
 }
 .timeline li,
 .rows li {
@@ -1459,7 +1472,7 @@ em {
 }
 @media (hover: hover) and (pointer: fine) {
   .press-link:hover {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 }
 @media (min-width: 760px) {
@@ -1472,7 +1485,7 @@ em {
 .quotes {
   display: grid;
   gap: 20px;
-  margin-top: clamp(36px, 5vw, 72px);
+  margin-top: clamp(22px, 2.8vw, 40px);
 }
 .quotes figure {
   height: 100%;
@@ -1505,7 +1518,7 @@ em {
 .works {
   display: grid;
   gap: 20px;
-  margin-top: clamp(36px, 5vw, 72px);
+  margin-top: clamp(22px, 2.8vw, 40px);
 }
 .role-cards > li {
   display: grid;
@@ -1513,7 +1526,7 @@ em {
 .role-card,
 .work {
   height: 100%;
-  padding: clamp(28px, 4vw, 56px);
+  padding: clamp(22px, 2.6vw, 36px);
   background: var(--paper);
   border-radius: var(--r);
 }
@@ -1631,7 +1644,7 @@ em {
 .programmes {
   display: grid;
   gap: 48px 20px;
-  margin-top: clamp(36px, 5vw, 72px);
+  margin-top: clamp(22px, 2.8vw, 40px);
 }
 .programmes ul {
   display: grid;
@@ -1654,7 +1667,7 @@ em {
   color: var(--fg-2);
 }
 .past {
-  margin-top: clamp(48px, 6vw, 88px);
+  margin-top: clamp(32px, 4vw, 52px);
 }
 .past ul {
   display: flex;
@@ -1681,7 +1694,7 @@ em {
 
 .contact {
   display: grid;
-  gap: 56px;
+  gap: 36px;
 }
 .contact aside {
   display: grid;
@@ -1700,7 +1713,7 @@ em {
 }
 @media (hover: hover) and (pointer: fine) {
   .contact-mail:hover {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 }
 @media (min-width: 900px) {

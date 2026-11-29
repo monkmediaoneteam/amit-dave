@@ -3,10 +3,10 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { nav } from "@/content/site";
+import type { NavItem } from "@/content/site";
 
 /** The underline is one shared element: it springs from link to link as the route changes. */
-export function NavLinks() {
+export function NavLinks({ nav }: { nav: NavItem[] }) {
   const pathname = usePathname();
   return (
     <>

@@ -5,18 +5,21 @@ import { ExtIcon } from "@/components/ExtIcon";
 import { OrgLogo } from "@/components/OrgLogo";
 import { PageHead } from "@/components/PageHead";
 import { showDraft, visible } from "@/content/draft";
-import { cta, education, nachiketaBody, nachiketaFacts, principles, problem, widerNetwork } from "@/content/education";
+import { defaults } from "@/content/defaults";
+import { getDoc } from "@/lib/content";
 import { pageMeta } from "@/content/meta";
 import { orgs } from "@/content/organisations";
 
 export const metadata: Metadata = pageMeta({
-  title: education.title,
+  title: defaults.education.education.title,
   description:
     "Campus Director of Nachiketa Schooling System, Rajkot, a school built on curiosity, roots and skills.",
   path: "/education",
 });
 
-export default function EducationPage() {
+export default async function EducationPage() {
+  const { cta, education, nachiketaBody, nachiketaFacts, principles, problem, widerNetwork } =
+    await getDoc("education");
   const facts = nachiketaFacts.filter((f) => visible(f.status));
   const tiles = principles.filter((p) => visible(p.status));
   const org = orgs.nachiketa;

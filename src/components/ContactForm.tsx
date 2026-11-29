@@ -5,17 +5,7 @@ import { Form } from "@base-ui/react/form";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { topics } from "@/content/site";
-
-const options = [...topics.map((t) => ({ key: t.key as string, label: t.title as string })), { key: "other", label: "Something else" }];
-
-/**
- * Where submissions go. Set NEXT_PUBLIC_FORM_ENDPOINT to a form handler that
- * accepts a JSON POST and forwards to the address Amit specifies (Q34). Until
- * it is set there is no server: the form composes an email in the visitor's
- * own mail app and says so, rather than claiming the message was delivered.
- */
-const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+import { sendMessage } from "@/app/actions";
 
 const required = (message: string) => (value: unknown) => (String(value ?? "").trim() ? null : message);
 const email = (value: unknown) =>
@@ -23,7 +13,13 @@ const email = (value: unknown) =>
 const longEnough = (value: unknown) =>
   String(value ?? "").trim().length >= 10 ? null : "A sentence or two about what you have in mind is enough.";
 
-export function ContactForm({ to }: { to: string }) {
+/**
+ * Enquiries are stored in the site's database and read in the admin panel.
+ * If no database is connected the form says so honestly: it opens the
+ * visitor's own mail app instead of claiming the message was delivered.
+ */
+export function ContactForm({ to, topics }: { to: string; topics: { key: string; label: string }[] }) {
+  const options = [...topics, { key: "other", label: "Something else" }];
   const requested = useSearchParams().get("topic");
   const initial = options.find((o) => o.key === requested)?.label ?? options[0].label;
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
@@ -41,28 +37,25 @@ export function ContactForm({ to }: { to: string }) {
       className="form"
       onFormSubmit={async (values) => {
         const v = values as Record<string, string>;
-        if (!endpoint) {
+        setState("sending");
+        const body = new FormData();
+        for (const [k, x] of Object.entries(v)) body.append(k, x ?? "");
+        const res = await sendMessage(body).catch(() => ({ ok: false as const, reason: "error" as const }));
+        if (res.ok) return setState("sent");
+        setState("idle");
+        if (res.reason === "nodb") {
           const subject = `${v.topic}: enquiry from amitdave.net`;
-          const body = `${v.message}\n\n${v.name}${v.org ? `, ${v.org}` : ""}\n${v.email}`;
+          const text = `${v.message}\n\n${v.name}${v.org ? `, ${v.org}` : ""}\n${v.email}`;
           toast.success("Opening your email app", { description: `If nothing opens, write to ${to} directly.` });
-          window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
           return;
         }
-        setState("sending");
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(v),
-          });
-          if (!res.ok) throw new Error(String(res.status));
-          setState("sent");
-        } catch {
-          setState("idle");
-          toast.error("Something went wrong.", { description: `Please email ${to} directly.` });
-        }
+        toast.error("Something went wrong.", { description: `Please email ${to} directly.` });
       }}
     >
+      {/* Honeypot: hidden from people, tempting to bots. */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
+
       <Field.Root name="name" validate={required("Please say who is writing.")} className="field">
         <Field.Label>Name</Field.Label>
         <Field.Control autoComplete="name" required />

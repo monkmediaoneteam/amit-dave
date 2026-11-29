@@ -1,10 +1,11 @@
-import { site } from "@/content/site";
+import { getDoc } from "@/lib/content";
 
 /**
  * Person + WebSite structured data. Only confirmed fields: `alumniOf` and
  * `sameAs` are left out until the degree and the profiles are confirmed.
  */
-export function JsonLd() {
+export async function JsonLd() {
+  const { site } = await getDoc("site");
   const data = [
     {
       "@context": "https://schema.org",
