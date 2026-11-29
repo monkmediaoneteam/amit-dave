@@ -1,6 +1,9 @@
-import { portrait, site } from "@/content/site";
+import { site } from "@/content/site";
 
-/** Person + WebSite structured data. Only facts the sources agree on. */
+/**
+ * Person + WebSite structured data. Only confirmed fields: `alumniOf` and
+ * `sameAs` are left out until the degree and the profiles are confirmed.
+ */
 export function JsonLd() {
   const data = [
     {
@@ -8,14 +11,18 @@ export function JsonLd() {
       "@type": "Person",
       name: site.name,
       url: site.url,
-      image: `${site.url}${portrait.src}`,
-      description: site.description,
+      image: `${site.url}/images/amit-dave-portrait.jpg`,
+      jobTitle: "Campus Director",
+      worksFor: {
+        "@type": "EducationalOrganization",
+        name: "Nachiketa Schooling System",
+        url: "https://nachiketaschoolingsystem.org",
+      },
+      affiliation: [{ "@type": "NGO", name: "Shree Sailaxmi Foundation", url: "https://sailaxmifoundation.com" }],
       address: { "@type": "PostalAddress", addressLocality: "Rajkot", addressRegion: "Gujarat", addressCountry: "IN" },
-      worksFor: { "@type": "Organization", name: "Nachiketa Schooling System", url: "https://nachiketaschoolingsystem.org" },
-      affiliation: { "@type": "Organization", name: "Shree Sailaxmi Foundation", url: "https://sailaxmifoundation.com" },
-      knowsLanguage: ["English", "Gujarati", "Hindi"],
+      knowsLanguage: ["Gujarati", "Hindi", "English"],
     },
-    { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, inLanguage: "en" },
+    { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url, inLanguage: "en-IN" },
   ];
   return (
     <script

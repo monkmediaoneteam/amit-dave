@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { nav, site } from "@/content/site";
 
+/** Follows the navigation, so Writing is listed only once it has content. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", ...site.nav.map((n) => n.href)];
+  const paths = ["", ...nav.map((n) => n.href)];
   return paths.map((p) => ({
     url: `${site.url}${p}`,
     changeFrequency: "monthly",

@@ -9,34 +9,40 @@ npm run build    # every page prerenders statically
 npm run start
 ```
 
+## Draft preview
+
+```powershell
+$env:NEXT_PUBLIC_SHOW_DRAFT="true"; npm run dev
+```
+
+Shows every `CONFIRM` item inside a yellow "Needs confirmation" frame and marks the site noindex. Leave the variable unset in production: `CONFIRM` content is then not rendered at all.
+
 ## Where things are
 
 | You want to change | Edit |
 | --- | --- |
-| Name, intro line, email, location, nav, portrait file, motto | `src/content/site.ts` |
-| The five ways of working (home index) | `src/content/identities.ts` |
-| Roles (Work, Journalism, "Now / Before") | `src/content/roles.ts` |
-| My story page | `src/content/story.ts` |
-| School, foundation, committee | `src/content/initiatives.ts` |
-| **Projects** (shown on Home, Work, Journalism once non-empty) | `src/content/projects.ts`, empty on purpose |
-| **Articles** (shown on Home and Writing once non-empty) | `src/content/articles.ts`, empty on purpose |
+| Name, email, location, nav, social links, portrait, enquiry topics | `src/content/site.ts` |
+| Home: hero, cards, numbers, chapters, mission, values, next chapter | `src/content/home.ts` |
+| Story sections and timeline | `src/content/story.ts` |
+| Journalism & Media, and the **Selected work** slot | `src/content/media.ts` |
+| Education | `src/content/education.ts` |
+| Culture & Community | `src/content/culture.ts` |
+| **Recognition, press, testimonials** (appear when filled) | `src/content/proof.ts` |
+| **Writing** (page and nav item appear when filled) | `src/content/writing.ts` |
+| Organisations and logos | `src/content/organisations.ts` |
 | Colours, type scale, motion curves | `src/app/styles.css` |
 
-Types are in `src/content/types.ts`. Adding a project or article needs no component changes.
+Every fact or block has a `status` (`VERIFIED`, `CLIENT`, `CONFIRM`); see `src/content/types.ts`. To publish a confirmed item, change its status; no component changes are needed.
 
 ## Pages
 
-`/` · `/story` · `/work` · `/journalism-media` · `/education-initiatives` · `/writing` · `/contact`, plus `sitemap.xml`, `robots.txt`, Person and WebSite structured data, per-page metadata and a generated share image (`/opengraph-image`, from the portrait).
-
-## Components (`src/components`)
-
-EditorialHeader (Motion hide/show), NavLinks (shared-layout underline), MobileNavigation (Vaul), HeroComposition, Portrait (spring drift), OrgLogo, Journey (scroll-driven career stages), IconTiles (lucide-react icons), Statement (scroll-read sentence), ProjectIndex, ArticlePreview, ContactForm (Base UI Form/Field + Sonner), EditorialFooter, ExtIcon, JsonLd, Providers.
+`/` · `/story` · `/media` · `/education` · `/culture` · `/contact`, and `/writing` once it has content. Old addresses (`/work`, `/journalism-media`, `/education-initiatives`) redirect. Plus `sitemap.xml`, `robots.txt`, Person and WebSite structured data, per-page metadata and a generated share image.
 
 ## Before launch
 
-1. **Voice.** Copy is first person. The questionnaire (Q26) says third person. Confirm with Amit.
-2. **Content approval.** See `CONTENT-INVENTORY.md`.
-3. **Photography.** One portrait so far. See `ASSETS.md`.
-4. **Contact form.** It composes an email in the visitor's mail app and confirms with a toast. A hosted form handler needs a mail service and credentials.
+1. **Sign-off.** Amit approves the content master document; then work through the `CONFIRM` items (run the draft preview to see them all).
+2. **Contact form.** Without `NEXT_PUBLIC_FORM_ENDPOINT` it composes an email in the visitor's mail app. Set that variable to a form handler (JSON POST) routed to the address Amit specifies to get the in-page "message received" state.
+3. **Photography.** One small portrait so far. See `ASSETS.md`.
+4. **Logo rights.** ETV and TV9 are wordmarks until usage is confirmed.
 5. **Real-device test.** Checked in emulation only.
 6. **Domain / hosting.** Q33 is unclear about who holds the login.

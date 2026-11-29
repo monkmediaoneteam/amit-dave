@@ -2,16 +2,18 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main id="main" className="section notfound">
-      <div className="wrap">
-        <p className="eyebrow">404</p>
-        <h1 className="h2" style={{ marginTop: 16 }}>
-          This page <em>isn&rsquo;t here.</em>
-        </h1>
-        <Link href="/" className="text-link" style={{ marginTop: 24 }}>
-          Back to the start <span aria-hidden="true">→</span>
-        </Link>
-      </div>
+    <main id="main">
+      <section className="ph notfound" data-tone="night">
+        <div className="wrap">
+          <p className="eyebrow">404</p>
+          <h1>This page isn&rsquo;t here.</h1>
+          <p className="hero-links">
+            <Link href="/" className="btn">
+              Back to the start
+            </Link>
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

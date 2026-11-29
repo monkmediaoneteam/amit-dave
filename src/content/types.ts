@@ -1,37 +1,33 @@
 /**
- * Content models. Everything the owner will eventually maintain lives in
- * src/content as typed data, never inside presentation components.
+ * Content models. All site copy lives in src/content as typed data and every
+ * fact or block keeps its status tag (see the content master document, §0):
  *
- * `status` is the honesty switch:
- *   verified  - supported by the questionnaire and/or the current public site
- *   pending   - legible but needs confirmation; shown only where the copy does
- *               not assert it as established fact
- * Anything that could not be read confidently is NOT in these files at all;
- * see CONTENT-INVENTORY.md.
+ *   VERIFIED  confirmed by an independent public source. Published.
+ *   CLIENT    from Amit's questionnaire or his previous site. Published once
+ *             Amit approves the master document.
+ *   CONFIRM   conflicting, illegible or unverified. NEVER rendered in
+ *             production. Shown only when NEXT_PUBLIC_SHOW_DRAFT=true, with a
+ *             yellow "Needs confirmation" badge.
  *
- * Voice: first person. Copy only restates confirmed facts; it never adds feelings
- * or claims. (Q26 on the form says third person; this was changed on the owner's
- * instruction and should be confirmed with Amit.)
+ * SLOT content (awards, press, metrics, testimonials, selected work) is an
+ * empty array: the section and its heading render nothing until it is filled.
+ *
+ * Voice: third person (questionnaire Q26). Only the contact page addresses
+ * the visitor directly.
  */
 
-export type Status = "verified" | "pending";
+export type Status = "VERIFIED" | "CLIENT" | "CONFIRM";
 
-export type Project = {
-  slug: string;
-  title: string;
-  role: string;
-  organisation: string;
-  year?: string;
-  summary?: string;
-  image?: { src: string; alt: string };
-  area: "journalism" | "education" | "initiative" | "creative";
+/**
+ * A paragraph. `**double asterisks**` mark bold. A CONFIRM block may carry a
+ * `fallback`: the softer, publishable wording used in production instead.
+ */
+export type Block = {
+  text: string;
+  status: Status;
+  /** Shown beside the badge in draft mode: what has to be confirmed. */
+  note?: string;
+  fallback?: string;
 };
 
-export type Article = {
-  slug: string;
-  title: string;
-  dek: string;
-  format: "Article" | "Column" | "Video" | "Essay";
-  date: string; // ISO
-};
-
+export type Fact = { label: string; value: string; status: Status; note?: string };

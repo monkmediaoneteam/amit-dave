@@ -1,5 +1,20 @@
 # Content inventory
 
+> **Update, 2026-11-29.** The owner supplied the *Website Content Master Document* (draft copy v1, pending Amit's sign-off). It is now the source of truth for site copy and supersedes the three-state table below where they differ. Its fact register (§13) is implemented as status tags in `src/content/*.ts`:
+>
+> - `VERIFIED` and `CLIENT` render. `CLIENT` assumes Amit approves the master document; nothing has been signed off yet.
+> - `CONFIRM` renders only with `NEXT_PUBLIC_SHOW_DRAFT=true`, with a "Needs confirmation" badge.
+> - SLOT arrays (recognition, testimonials, selected media work, writing) are empty and render nothing.
+>
+> Two places where this inventory is stricter than the master document, and the stricter reading was kept (both are `CONFIRM` in code):
+>
+> 1. **Scouts years "2015–2018".** The master document tags them `CLIENT`; this inventory found the same range repeated on unrelated rows of the old template site. Role is published, years are not.
+> 2. **Technology skills (PHP, Joomla, Drupal, Magento, §7.4).** The master document tags them `CLIENT`; this inventory lists them among the old template's leftovers. The "quiet superpower" block and the technology sentence in the Scouts copy are draft-only.
+>
+> Also held as `CONFIRM`: every mention of Sairam Dave (publish only with Amit's OK), the Roots section, degree details, all years, the "first multimedia show" claim (softer line published), consultant titles, the foundation's reach figures, the four education principle tiles, the Dholakiya school link, nature-named classrooms, the Facebook link, ETV/TV9 logos (wordmarks shown instead).
+
+The original inventory follows for reference.
+
 Sources: the handwritten questionnaire (4 photographed pages, Q1–Q35), `context.md`, `guide.md`, and the **current public amitdave.net**.
 
 Three states: **Verified** (shown as fact), **Pending** (shown, but needs Amit's approval), **Held back** (not on the site at all).

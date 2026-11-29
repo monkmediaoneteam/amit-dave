@@ -1,17 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins } from "next/font/google";
-import { EditorialFooter } from "@/components/EditorialFooter";
-import { EditorialHeader } from "@/components/EditorialHeader";
+import { Inter, Newsreader } from "next/font/google";
+import { DraftBanner } from "@/components/Draft";
 import { JsonLd } from "@/components/JsonLd";
 import { Providers } from "@/components/Providers";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { showDraft } from "@/content/draft";
 import { site } from "@/content/site";
 import "./styles.css";
 
-const display = Poppins({
+const display = Newsreader({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--f-display",
   display: "swap",
+  axes: ["opsz"],
 });
 
 const sans = Inter({
@@ -25,30 +27,32 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: "#ffffff",
+  themeColor: "#0a0f1f",
   colorScheme: "light",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Amit Dave: journalism, storytelling, education", template: "%s · Amit Dave" },
+  title: { default: site.title, template: "%s · Amit Dave" },
   description: site.description,
   applicationName: "Amit Dave",
   authors: [{ name: site.name, url: site.url }],
-  robots: { index: true, follow: true },
+  // A draft preview must never be indexed.
+  robots: showDraft ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${sans.variable}`} data-draft={showDraft ? "" : undefined}>
       <body>
         <a href="#main" className="skip">
           Skip to content
         </a>
         <Providers>
-          <EditorialHeader />
+          <DraftBanner />
+          <SiteHeader />
           {children}
-          <EditorialFooter />
+          <SiteFooter />
         </Providers>
         <JsonLd />
       </body>
