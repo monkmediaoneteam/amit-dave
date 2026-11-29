@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import { DraftBanner } from "@/components/Draft";
 import { JsonLd } from "@/components/JsonLd";
 import { Providers } from "@/components/Providers";
@@ -9,11 +9,11 @@ import { showDraft } from "@/content/draft";
 import { site } from "@/content/site";
 import "./styles.css";
 
-const display = Newsreader({
+const display = Inter_Tight({
   subsets: ["latin"],
+  weight: ["500", "600"],
   variable: "--f-display",
   display: "swap",
-  axes: ["opsz"],
 });
 
 const sans = Inter({
@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: "#0a0f1f",
+  themeColor: "#131218",
   colorScheme: "light",
 };
 

@@ -29,6 +29,7 @@ Shows every `CONFIRM` item inside a yellow "Needs confirmation" frame and marks 
 | Culture & Community | `src/content/culture.ts` |
 | **Recognition, press, testimonials** (appear when filled) | `src/content/proof.ts` |
 | **Writing** (page and nav item appear when filled) | `src/content/writing.ts` |
+| **Pictures** (seven slots, see `ASSETS.md`) | `src/content/photos.ts` |
 | Organisations and logos | `src/content/organisations.ts` |
 | Colours, type scale, motion curves | `src/app/styles.css` |
 
