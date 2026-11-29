@@ -5,9 +5,12 @@ import { ExtIcon } from "@/components/ExtIcon";
 import { Hero } from "@/components/Hero";
 import { NextChapter } from "@/components/NextChapter";
 import { OrgLogo } from "@/components/OrgLogo";
+import { Photo } from "@/components/Photo";
+import { Stand } from "@/components/Stand";
 import { PressSection, RecognitionSection, TestimonialsSection } from "@/components/Proof";
 import { visible } from "@/content/draft";
-import { chapters, leading, mission, numbers, strip, values } from "@/content/home";
+import { about, arenas, leading, mission, numbers, strip, values } from "@/content/home";
+import { photos } from "@/content/photos";
 import { orgs } from "@/content/organisations";
 import { site, topics } from "@/content/site";
 
@@ -33,9 +36,9 @@ export default function Home() {
       <Hero />
 
       {/* institutions strip */}
-      <section className="strip" aria-labelledby="strip-title">
+      <section className="strip" data-tone="wash" aria-labelledby="strip-title">
         <div className="wrap">
-          <h2 id="strip-title" className="eyebrow">
+          <h2 id="strip-title" className="strip-title">
             {strip.heading}
           </h2>
           <ul className="strip-list">
@@ -48,11 +51,73 @@ export default function Home() {
         </div>
       </section>
 
+      {/* about */}
+      <section className="section" aria-labelledby="about-title">
+        <div className="wrap about">
+          <div className="about-text">
+            <p className="eyebrow">{about.eyebrow}</p>
+            <h2 id="about-title" className="h2">
+              {about.heading[0]}
+              <em>{about.heading[1]}</em>
+            </h2>
+            <p>{about.body}</p>
+            <Link href="/story" className="btn">
+              Read his story
+            </Link>
+          </div>
+          <div className="about-media">
+            <Photo slot={photos.about} />
+            <div className="about-card">
+              <small>His stated purpose</small>
+              <b>{mission.lines.join(" ")}</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* the four arenas */}
+      <section className="section" aria-labelledby="arenas-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <p className="eyebrow">His work</p>
+              <h2 id="arenas-title" className="h2">
+                One life&rsquo;s work, <em>four arenas</em>
+              </h2>
+            </div>
+            <p className="sec-note">{about.note}</p>
+          </div>
+          <ol className="arenas">
+            {arenas.map((c) => (
+              <li key={c.n}>
+                <Link href={c.href} className="arena">
+                  <span className="arena-top">
+                    <span className="arena-tag">{c.n}</span>
+                    <span className="arena-go" aria-hidden="true">
+                      →
+                    </span>
+                  </span>
+                  <h3 className="h3">{c.title}</h3>
+                  <p>{c.line}</p>
+                  <Photo slot={photos[c.photo]} sizes="(min-width: 1000px) 22vw, 78vw" />
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <p className="sec-foot">
+            <Link href="/story" className="btn">
+              Follow the full journey
+            </Link>
+          </p>
+        </div>
+      </section>
+
       {/* leading today */}
       <section className="section" data-tone="tint" aria-labelledby="lead-title">
         <div className="wrap">
+          <p className="eyebrow">Today</p>
           <h2 id="lead-title" className="h2">
-            Leading today
+            <em>Leading</em> today
           </h2>
           <ul className="lead-cards">
             {leading.map((c) => {
@@ -75,6 +140,38 @@ export default function Home() {
               );
             })}
           </ul>
+        </div>
+      </section>
+
+      {/* values */}
+      <section className="section" aria-labelledby="values-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="values-title" className="h2">
+              What he <em>stands for</em>
+            </h2>
+            <Link href="/story" className="btn">
+              Learn more
+            </Link>
+          </div>
+          <div className="stand">
+            <Stand items={values} />
+            <Photo slot={photos.values} />
+          </div>
+        </div>
+      </section>
+
+      {/* mission panel */}
+      <section className="mission" data-tone="night" aria-label="Mission">
+        <div className="wrap">
+          <p className="mission-lines">
+            {mission.lines.map((l, i) => (
+              <span key={l} data-accent={i === 1 ? "" : undefined}>
+                {l}
+              </span>
+            ))}
+          </p>
+          <p className="mission-caption">{mission.caption}</p>
         </div>
       </section>
 
@@ -105,64 +202,6 @@ export default function Home() {
         </section>
       ) : null}
 
-      {/* journey teaser */}
-      <section className="section" aria-labelledby="journey-title">
-        <div className="wrap">
-          <div className="sec-head">
-            <h2 id="journey-title" className="h2">
-              One life&rsquo;s work, in three chapters
-            </h2>
-            <Link href="/story" className="text-link">
-              Follow the full journey <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <ol className="chapters">
-            {chapters.map((c) => (
-              <li key={c.n} className="reveal">
-                <Link href={c.href} className="chapter">
-                  <span className="chapter-n" aria-hidden="true">
-                    {c.n}
-                  </span>
-                  <h3 className="h3">{c.title}</h3>
-                  <p>{c.line}</p>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* mission band */}
-      <section className="mission" data-tone="night" aria-label="Mission">
-        <div className="wrap">
-          <p className="mission-lines reveal">
-            {mission.lines.map((l, i) => (
-              <span key={l} data-accent={i === 1 ? "" : undefined}>
-                {l}
-              </span>
-            ))}
-          </p>
-          <p className="mission-caption">{mission.caption}</p>
-        </div>
-      </section>
-
-      {/* values */}
-      <section className="section" aria-labelledby="values-title">
-        <div className="wrap">
-          <h2 id="values-title" className="eyebrow">
-            What he stands for
-          </h2>
-          <ul className="values">
-            {values.map((v) => (
-              <li key={v.title} className="reveal">
-                <h3>{v.title}</h3>
-                <p>{v.line}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* proof: each hides itself until it has content */}
       <RecognitionSection />
       <PressSection />
@@ -174,7 +213,7 @@ export default function Home() {
       <section className="section" aria-labelledby="who-title">
         <div className="wrap">
           <h2 id="who-title" className="h2">
-            Write to Amit about
+            Write to Amit <em>about</em>
           </h2>
           <ul className="tiles">
             {topics.map((t) => (

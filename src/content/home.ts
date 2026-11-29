@@ -5,6 +5,7 @@ export const hero = {
   eyebrow: "Rajkot, Gujarat",
   name: "Amit Dave",
   display: ["Newsroom.", "Classroom.", "Culture."],
+  close: "One purpose.",
   sub: "From telling Gujarat’s stories to shaping how its children learn.",
   roles: [
     { role: "Campus Director", org: "Nachiketa Schooling System" },
@@ -71,24 +72,43 @@ export const numbers: { figure: string; label: string; attribution: string; stat
   },
 ];
 
-export const chapters = [
+/** Positioning, master document section 1.1 (CLIENT). */
+export const about = {
+  eyebrow: "About",
+  heading: ["Meet Amit Dave, the storyteller who became an ", "institution builder"],
+  note: "Educationist, institution builder and former television news producer.",
+  body: "Amit Dave spent his formative career inside Gujarat\u2019s television newsrooms, learning how to hold the attention of a whole state. He then turned that craft toward the slower, deeper work of shaping how children learn and how a culture remembers itself.",
+} as const;
+
+/** The four arenas (master document section 1.2). `photo` is a key in photos.ts. */
+export const arenas = [
   {
     n: "01",
     title: "The Newsroom",
     line: "Daily bulletins, deadline pressure, a whole state watching. ETV Gujarati News, then TV9 Gujarati.",
     href: "/media",
+    photo: "newsroom",
   },
   {
     n: "02",
     title: "The Campus",
     line: "Taking the discipline of the newsroom into the classroom. Nachiketa Schooling System, Rajkot.",
     href: "/education",
+    photo: "campus",
   },
   {
     n: "03",
     title: "The Culture",
     line: "Folk stories, lullabies, language and parenting: the inheritance children should not lose. Shree Sailaxmi Foundation.",
     href: "/culture",
+    photo: "culture",
+  },
+  {
+    n: "04",
+    title: "The Service",
+    line: "Public institutions and technology. IT Committee Head, Gujarat State Bharat Scouts & Guides.",
+    href: "/culture#scouts-title",
+    photo: "service",
   },
 ] as const;
 

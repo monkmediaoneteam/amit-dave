@@ -2,7 +2,7 @@ import Image from "next/image";
 import { portrait } from "@/content/site";
 
 /**
- * The portrait cutout standing in a flat arch. Nothing is placed over it.
+ * The portrait cutout standing in a flat violet arch. Nothing is placed over it.
  * The supplied file is small (467 x 550), so it is never shown wider than
  * about 500px; replace it after the planned shoot for a sharper, larger hero.
  */

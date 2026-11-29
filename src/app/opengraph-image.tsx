@@ -13,13 +13,13 @@ export default async function OpengraphImage() {
 
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: "#0a0f1f" }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: "#131218" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, padding: "0 72px" }}>
-          <div style={{ display: "flex", fontSize: 24, letterSpacing: 5, color: "#e8b65a" }}>RAJKOT, GUJARAT</div>
+          <div style={{ display: "flex", fontSize: 24, letterSpacing: 5, color: "#b9a6ff" }}>RAJKOT, GUJARAT</div>
           <div style={{ display: "flex", marginTop: 20, fontSize: 124, letterSpacing: -4, lineHeight: 1, color: "#ffffff" }}>
             Amit Dave
           </div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 38, color: "#aab0c8" }}>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 38, color: "#b6b2c8" }}>
             Newsroom. Classroom. Culture.
           </div>
         </div>

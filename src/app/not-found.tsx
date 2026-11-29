@@ -7,7 +7,7 @@ export default function NotFound() {
         <div className="wrap">
           <p className="eyebrow">404</p>
           <h1>This page isn&rsquo;t here.</h1>
-          <p className="hero-links">
+          <p className="hero-row">
             <Link href="/" className="btn">
               Back to the start
             </Link>
