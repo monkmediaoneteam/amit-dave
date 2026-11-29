@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { Children, memo, type ReactElement, type ReactNode, useCallback, useEffect, useState, useTransition } from "react";
 import { resetDoc, saveDoc, uploadImage } from "@/app/admin/actions";
 import { blank, type Schema, STATUSES } from "@/lib/schema";
 
@@ -137,7 +137,7 @@ function ImageField({ value, onChange }: { value: string; onChange: (v: string) 
   );
 }
 
-function Field({
+function FieldImpl({
   schema,
   value,
   name,
@@ -149,7 +149,7 @@ function Field({
   name: string;
   path: Path;
   set: (path: Path, v: Json) => void;
-}) {
+}): ReactElement {
   const id = `f-${path.join("-")}`;
   const label = humanize(name);
 
@@ -244,7 +244,7 @@ function Field({
         </legend>
         {items.map((item, i) =>
           el && el.t === "object" ? (
-            <details key={i} className="ad-entry">
+            <Lazy key={i} className="ad-entry">
               <summary>
                 <span>{entryTitle(item, i)}</span>
                 {typeof (item as Record<string, Json>)?.status === "string" ? (
@@ -255,7 +255,7 @@ function Field({
               <div className="ad-entry-body">
                 <Field schema={el} value={item} name="" path={[...path, i]} set={set} />
               </div>
-            </details>
+            </Lazy>
           ) : (
             <div key={i} className="ad-row">
               <input className="ad-input" aria-label={`${label} ${i + 1}`} value={typeof item === "string" ? item : ""} onChange={(e) => set([...path, i], e.target.value)} />
@@ -286,6 +286,30 @@ function Field({
   );
 }
 
+/** Only the fields whose value changed re-render: setAt copies just the edited branch. */
+const Field = memo(FieldImpl);
+
+/**
+ * A <details> that builds its body the first time it is opened. A closed section
+ * costs nothing, so typing stays instant even in the biggest documents.
+ */
+function Lazy({ className, open, children }: { className: string; open?: boolean; children: ReactNode }) {
+  const [opened, setOpened] = useState(Boolean(open));
+  const [summary, ...body] = Children.toArray(children);
+  return (
+    <details
+      className={className}
+      open={open}
+      onToggle={(e) => {
+        if ((e.currentTarget as HTMLDetailsElement).open) setOpened(true);
+      }}
+    >
+      {summary}
+      {opened ? body : null}
+    </details>
+  );
+}
+
 export function Editor({
   docKey,
   schema,
@@ -311,11 +335,11 @@ export function Editor({
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  const set = (path: Path, v: Json) => {
+  const set = useCallback((path: Path, v: Json) => {
     setValue((root: Json) => setAt(root, path, v));
     setDirty(true);
     setNote(null);
-  };
+  }, []);
 
   if (schema.t !== "object") return null;
   const obj = value as Record<string, Json>;
@@ -333,7 +357,7 @@ export function Editor({
       }}
     >
       {Object.entries(schema.keys).map(([k, s], i) => (
-        <details key={k} className="ad-section" open={i === 0}>
+        <Lazy key={k} className="ad-section" open={i === 0}>
           <summary>{humanize(k)}</summary>
           <div className="ad-section-body">
             {s.t === "object" ? (
@@ -342,7 +366,7 @@ export function Editor({
               <Field schema={s} value={obj[k]} name={k} path={[k]} set={set} />
             )}
           </div>
-        </details>
+        </Lazy>
       ))}
 
       <div className="ad-bar">

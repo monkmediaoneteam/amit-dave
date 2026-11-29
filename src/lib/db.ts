@@ -29,31 +29,31 @@ export function sql(): Sql {
 /** Creates the tables on first use. The same statements are in db/schema.sql. */
 export function ensureSchema(): Promise<void> {
   g.__schema ??= (async () => {
-    const q = sql();
-    await q`create table if not exists site_content (
-      key text primary key,
-      data jsonb not null,
-      updated_at timestamptz not null default now()
-    )`;
-    await q`create table if not exists site_images (
-      id text primary key,
-      mime text not null,
-      bytes bytea not null,
-      created_at timestamptz not null default now()
-    )`;
-    await q`create table if not exists messages (
-      id bigint generated always as identity primary key,
-      created_at timestamptz not null default now(),
-      name text not null,
-      email text not null,
-      org text not null default '',
-      topic text not null default '',
-      message text not null,
-      read boolean not null default false
-    )`;
-    await q`create table if not exists login_attempts (
-      at timestamptz not null default now()
-    )`;
+    // One round trip instead of four: this runs on every cold start.
+    await sql().unsafe(`create table if not exists site_content (
+  key text primary key,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+create table if not exists site_images (
+  id text primary key,
+  mime text not null,
+  bytes bytea not null,
+  created_at timestamptz not null default now()
+);
+create table if not exists messages (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  name text not null,
+  email text not null,
+  org text not null default '',
+  topic text not null default '',
+  message text not null,
+  read boolean not null default false
+);
+create table if not exists login_attempts (
+  at timestamptz not null default now()
+);`);
   })().catch((e) => {
     g.__schema = undefined;
     throw e;

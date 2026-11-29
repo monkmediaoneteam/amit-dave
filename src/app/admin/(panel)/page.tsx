@@ -12,9 +12,12 @@ export default async function AdminHome() {
   if (hasDb) {
     try {
       await ensureSchema();
-      const rows = await sql()`select key, updated_at from site_content`;
+      const [rows, [{ n }]] = await Promise.all([
+        sql()`select key, updated_at from site_content`,
+        sql()`select count(*)::int as n from messages where not read`,
+      ]);
       edited = Object.fromEntries(rows.map((r) => [r.key as string, r.updated_at as Date]));
-      [{ n: unread }] = await sql()`select count(*)::int as n from messages where not read`;
+      unread = n;
     } catch (e) {
       console.error("[admin] dashboard query failed", e);
       dbError = true;
