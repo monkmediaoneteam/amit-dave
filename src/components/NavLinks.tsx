@@ -1,5 +1,6 @@
 "use client";
 
+import { Send } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,10 +9,12 @@ import type { NavItem } from "@/content/site";
 /** The underline is one shared element: it springs from link to link as the route changes. */
 export function NavLinks({ nav }: { nav: NavItem[] }) {
   const pathname = usePathname();
+  const items: NavItem[] = [{ href: "/", label: "Home" }, ...nav];
+
   return (
     <>
-      {nav.map((item) => {
-        const current = pathname === item.href || pathname.startsWith(item.href + "/");
+      {items.map((item) => {
+        const current = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(item.href + "/");
         const cta = item.href === "/contact";
         return (
           <Link
@@ -20,7 +23,8 @@ export function NavLinks({ nav }: { nav: NavItem[] }) {
             className={cta ? "nav-cta" : undefined}
             aria-current={current ? "page" : undefined}
           >
-            {item.label}
+            {cta ? <Send size={15} strokeWidth={2} aria-hidden="true" /> : null}
+            <span>{item.short ?? item.label}</span>
             {current && !cta ? (
               <motion.span
                 layoutId="nav-underline"

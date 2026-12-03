@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /**
- * The portrait cutout standing in a flat saffron arch. Nothing is placed over it.
+ * The portrait cutout standing in a curved navy-and-gold organic arch.
  * The supplied file is small (467 x 550), so it is never shown wider than
  * about 500px; replace it after the planned shoot for a sharper, larger hero.
  */
