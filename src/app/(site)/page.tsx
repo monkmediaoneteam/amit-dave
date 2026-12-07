@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Confirm } from "@/components/Draft";
 import { ExtIcon } from "@/components/ExtIcon";
 import { AboutSlideshow } from "@/components/AboutSlideshow";
+import { EventsSection } from "@/components/EventsSection";
 import { Hero } from "@/components/Hero";
 import { NextChapter } from "@/components/NextChapter";
 import { OrgLogo } from "@/components/OrgLogo";
@@ -172,12 +173,6 @@ export default async function Home() {
             </ul>
           </div>
         </div>
-        <div className="lead-wave" aria-hidden="true">
-          <svg viewBox="0 0 1440 52" preserveAspectRatio="none" fill="none">
-            <path d="M0 24C280 48 540 2 840 16C1120 28 1310 12 1440 4V52H0V24Z" fill="#163d6b" />
-            <path d="M0 24C280 48 540 2 840 16C1120 28 1310 12 1440 4" stroke="#f58a1f" strokeWidth="3" />
-          </svg>
-        </div>
       </section>
 
       {/* values */}
@@ -207,21 +202,10 @@ export default async function Home() {
             <div className="stand-photo-wrap">
               <div className="stand-photo-card">
                 <Photo slot={photos.values} sizes="(min-width: 900px) 44vw, 90vw" />
-                <div className="stand-nameplate">
-                  <b>{site.name}</b>
-                  <small>Campus Director &amp; Chairman</small>
-                  <span>Shree Sailaxmi Foundation</span>
-                </div>
               </div>
             </div>
             <Stand items={values} />
           </div>
-        </div>
-        <div className="stand-wave" aria-hidden="true">
-          <svg viewBox="0 0 1440 56" preserveAspectRatio="none" fill="none">
-            <path d="M0 18C260 -4 520 26 840 38C1120 48 1310 28 1440 8V56H0V18Z" fill="#163d6b" />
-            <path d="M0 18C260 -4 520 26 840 38C1120 48 1310 28 1440 8" stroke="#f58a1f" strokeWidth="3" />
-          </svg>
         </div>
       </section>
 
@@ -272,12 +256,6 @@ export default async function Home() {
             </ul>
           </div>
         </div>
-        <div className="mission-wave" aria-hidden="true">
-          <svg viewBox="0 0 1440 48" preserveAspectRatio="none" fill="none">
-            <path d="M0 32C320 4 640 42 980 26C1210 15 1350 8 1440 2V48H0V32Z" fill="#163d6b" />
-            <path d="M0 32C320 4 640 42 980 26C1210 15 1350 8 1440 2" stroke="#f58a1f" strokeWidth="3.5" />
-          </svg>
-        </div>
       </section>
 
       {/* by the numbers: only when at least two figures are publishable */}
@@ -310,6 +288,7 @@ export default async function Home() {
       {/* proof: each hides itself until it has content */}
       <RecognitionSection />
       <PressSection />
+      <EventsSection />
       <TestimonialsSection />
 
       {/* <NextChapter /> */}
