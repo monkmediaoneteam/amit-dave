@@ -14,20 +14,6 @@ export async function SiteFooter() {
   const [first, ...rest] = site.name.split(" ");
   return (
     <footer className="foot">
-      <div className="foot-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 88" preserveAspectRatio="none" fill="none">
-          <path
-            d="M0 32C180 -6 380 4 540 38C740 4 1080 78 1440 18V88H0V32Z"
-            fill="#143761"
-          />
-          <path
-            d="M0 32C180 -6 380 4 540 38C740 4 1080 78 1440 18"
-            stroke="#f58a1f"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
       <div className="foot-body">
         <div className="wrap">
           <div className="foot-grid">

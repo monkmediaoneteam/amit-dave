@@ -62,10 +62,10 @@ export const photos = {
     position: "center 20%",
   },
   values: {
-    src: "/images/values-amit.jpg",
-    alt: "Amit Dave greeting a guest on stage",
+    src: "/images/values-courthouse.jpg",
+    alt: "Scales of justice, law books, and an hourglass on a desk in front of classical courthouse columns at sunset",
     brief: "Amit with students or colleagues, landscape",
     ratio: "4 / 3",
-    position: "center 20%",
+    position: "center",
   },
 } satisfies Record<string, PhotoSlot>;
